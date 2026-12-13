@@ -18,7 +18,7 @@ TOLERENCE = METHOD == 3D ? 0.25 : 0.127;
 MX_CUTOUT_WIDTH = 14;
 MX_CUTOUT_CORNER_RADIUS = 0.25;
 TYPING_ANGLE_Y = 5;
-TYPING_ANGLE_Z = 15;
+TYPING_ANGLE_Z = 25;
 
 // plate
 PLATE_BEZEL = 1;
@@ -51,9 +51,12 @@ TOP_CASE_BEZEL = 6;
 TOP_CASE_CLEARANCE = 2.75; // TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
 TOP_CASE_OUTLINE_U = [
     [0,0],
-    [7,0],
-    [7,4.4 + TOP_CASE_BEZEL / 1U],
-    [0,4.4 + TOP_CASE_BEZEL / 1U]];
+    [6,0],
+    [3, 3.37],
+    [4, 3.37],
+    [6, 3.12],
+    [6, 0.12],
+    [2, 0]];
 
 amt = 0.5;
 TOP_CASE_BOTTOM_OUTLINE_U = [
