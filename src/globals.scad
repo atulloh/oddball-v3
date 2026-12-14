@@ -17,8 +17,9 @@ TOLERENCE = METHOD == 3D ? 0.25 : 0.127;
 1U = 19.05;
 MX_CUTOUT_WIDTH = 14;
 MX_CUTOUT_CORNER_RADIUS = 0.25;
-TYPING_ANGLE_Y = 5;
-TYPING_ANGLE_Z = 25;
+HAND_ROTATION = [5, -8.5, 0];
+THUMB_ROTATION = [10, -2, -10.25];
+THUMB_OFFSET = [80.5, -22, 8.5];
 
 // plate
 PLATE_BEZEL = 1;
@@ -51,12 +52,12 @@ TOP_CASE_BEZEL = 6;
 TOP_CASE_CLEARANCE = 2.75; // TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
 TOP_CASE_OUTLINE_U = [
     [0,0],
-    [6,0],
+    [0,3],
     [3, 3.37],
     [4, 3.37],
     [6, 3.12],
     [6, 0.12],
-    [2, 0]];
+    [6,0]];
 
 amt = 0.5;
 TOP_CASE_BOTTOM_OUTLINE_U = [
@@ -70,8 +71,8 @@ CASE_BOLT_DIAMETER = 2.4;
 CASE_BOLT_HEAD_DIAMETER = 4;
 CASE_BOLT_HEAD_HEIGHT = 1.5;
 CASE_BOLT_X_OFFSET = -1.5;
-CASE_BOLT_FRONT_Y_OFFSET = TOP_CASE_BEZEL + PLATE_BEZEL + 1U;
-CASE_BOLT_REAR_Y_OFFSET =  TOP_CASE_BEZEL + PLATE_BEZEL;
+CASE_BOLT_FRONT_Y_OFFSET = PLATE_BEZEL + 1U;
+CASE_BOLT_REAR_Y_OFFSET =  PLATE_BEZEL;
 CASE_BOLT_LONG_LENGTH = 16;
 CASE_BOLT_SHORT_LENGTH = 6.5;
 CASE_BOLT_THREAD_DEPTH = 3.5;
