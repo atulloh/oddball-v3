@@ -31,6 +31,7 @@ module plate(
     }
 }
 
-plate(
-    outline = [[0,0], [0,1U], [1U,1U], [1U,0]],
-    keys = [key()]);
+linear_extrude(10)
+    plate(
+        outline = PLATE_OUTLINE_U * 1U,
+        keys = KEYS);

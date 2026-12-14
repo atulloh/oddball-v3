@@ -17,54 +17,65 @@ TOLERENCE = METHOD == 3D ? 0.25 : 0.127;
 1U = 19.05;
 MX_CUTOUT_WIDTH = 14;
 MX_CUTOUT_CORNER_RADIUS = 0.25;
-HAND_ROTATION = [5, -8.5, 0];
-THUMB_ROTATION = [10, -2, -10.25];
-THUMB_OFFSET = [80.5, -22, 8.5];
+
+HAND_ROTATION_Z = 15;
+//HAND_ROTATION = [5, -8.5, 0];
+//THUMB_ROTATION = [10, -2, -10.25];
+//THUMB_OFFSET = [80.5, -22, 8.5];
 
 // plate
 PLATE_BEZEL = 1;
 PLATE_CUTOUT_RADIUS = 0.5;
 PLATE_THICKNESS = 4;
 PLATE_OUTLINE_U = [
-    [0,0.00],
-    [0,3.00],
-    [2,3.00],
-    [2,3.25],
-    [3,3.25],
-    [3,3.37],
-    [4,3.37],
-    [4,3.25],
-    [5,3.25],
-    [5,3.12],
-    [6,3.12],
-    [6,0.12],
-    [5,0.12],
-    [5,0.25],
-    [4,0.25],
-    [4,0.37],
-    [3,0.37],
-    [3,0.25],
-    [2,0.25],
-    [2,0.00]];
-    
+        [0, 0.00],
+        [0, 3.00],
+        [2, 3.00],
+        [2, 3.25],
+        [3, 3.25],
+        [3, 3.37],
+        [4, 3.37],
+        [4, 3.25],
+        [5, 3.25],
+        [5, 3.12],
+        [6, 3.12],
+        [6, -0.025],
+        [6.425, -0.12],
+        [6.15, -1.3],
+        [5.19, -1.075],
+        [5.16, -1.2],
+        [4.16, -0.96],
+        [4.45, 0.25],
+        [4, 0.25],
+        [4, 0.37],
+        [3, 0.37],
+        [3, 0.25],
+        [2, 0.25],
+        [2, 0.00]];
+
 // top case
 TOP_CASE_BEZEL = 6;
-TOP_CASE_CLEARANCE = 2.75; // TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
+TOP_CASE_CLEARANCE = 2.75;
+// TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
 TOP_CASE_OUTLINE_U = [
-    [0,0],
-    [0,3],
-    [3, 3.37],
-    [4, 3.37],
-    [6, 3.12],
-    [6, 0.12],
-    [6,0]];
+        [0, 0.00],
+        [0, 3.00],
+        [2, 3.25],
+        [3, 3.37],
+        [4, 3.37],
+        [5, 3.25],
+        [6, 3.12],
+        [6.425, -0.12],
+        [6.15, -1.3],
+        [5.15, -1.2],
+        [0, 0.00]];
 
 amt = 0.5;
 TOP_CASE_BOTTOM_OUTLINE_U = [
-    TOP_CASE_OUTLINE_U[0] - [amt / 1U, 0],
-    TOP_CASE_OUTLINE_U[1] + [amt / 1U, 0],
-    TOP_CASE_OUTLINE_U[2] + [amt / 1U, 0],
-    TOP_CASE_OUTLINE_U[3] - [amt / 1U, 0]];
+        TOP_CASE_OUTLINE_U[0] - [amt / 1U, 0],
+        TOP_CASE_OUTLINE_U[1] + [amt / 1U, 0],
+        TOP_CASE_OUTLINE_U[2] + [amt / 1U, 0],
+        TOP_CASE_OUTLINE_U[3] - [amt / 1U, 0]];
 
 // case bolts
 CASE_BOLT_DIAMETER = 2.4;
@@ -72,7 +83,7 @@ CASE_BOLT_HEAD_DIAMETER = 4;
 CASE_BOLT_HEAD_HEIGHT = 1.5;
 CASE_BOLT_X_OFFSET = -1.5;
 CASE_BOLT_FRONT_Y_OFFSET = PLATE_BEZEL + 1U;
-CASE_BOLT_REAR_Y_OFFSET =  PLATE_BEZEL;
+CASE_BOLT_REAR_Y_OFFSET = PLATE_BEZEL;
 CASE_BOLT_LONG_LENGTH = 16;
 CASE_BOLT_SHORT_LENGTH = 6.5;
 CASE_BOLT_THREAD_DEPTH = 3.5;
@@ -80,63 +91,63 @@ CASE_BOLT_SUPPOT_DIAMETER = 5;
 
 // this is just a data object stored as an array    
 function caseBolt(
-    position = [0,0],
-    length = 0) = [
+position = [0, 0],
+length = 0) = [
     position,
     length];
 
 CASE_BOLTS = [
     caseBolt(
-        [0,0] * 1U + [+CASE_BOLT_X_OFFSET, CASE_BOLT_FRONT_Y_OFFSET],
-        CASE_BOLT_SHORT_LENGTH),
+                [0, 0] * 1U + [+CASE_BOLT_X_OFFSET, CASE_BOLT_FRONT_Y_OFFSET],
+    CASE_BOLT_SHORT_LENGTH),
     caseBolt(
-        [0,3.8] * 1U + [+CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
-        CASE_BOLT_LONG_LENGTH),
+                [0, 3.8] * 1U + [+CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
+    CASE_BOLT_LONG_LENGTH),
     caseBolt(
-        [7,0] * 1U + [-CASE_BOLT_X_OFFSET, CASE_BOLT_FRONT_Y_OFFSET],
-        CASE_BOLT_SHORT_LENGTH),
+                [7, 0] * 1U + [-CASE_BOLT_X_OFFSET, CASE_BOLT_FRONT_Y_OFFSET],
+    CASE_BOLT_SHORT_LENGTH),
     caseBolt(
-        [7,3.8] * 1U + [-CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
-        CASE_BOLT_LONG_LENGTH)];
+                [7, 3.8] * 1U + [-CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
+    CASE_BOLT_LONG_LENGTH)];
 
 PCB_BOLT_SUPPORT_CLEARANCE = 2.5;
 PCB_BACK_OFFSET = 4.37 + (TOP_CASE_BEZEL - 1) / 1U + (1 - MX_CUTOUT_WIDTH / 1U) * 0.5;
 PCB_INNER_WIDTH_OFFSET = 3 / 1U;
 PCB_OUTLINE = [
-    [0,0],
+        [0, 0],
     // bump
-    [0, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
-    [PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
-    [0, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [0, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
+        [0, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
     // bump
-    [0, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
-    [PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
-    [0, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
-    [0, PCB_BACK_OFFSET],
-    [1 + PCB_INNER_WIDTH_OFFSET, PCB_BACK_OFFSET],
-    [1 + PCB_INNER_WIDTH_OFFSET,1],
-    [5 - PCB_INNER_WIDTH_OFFSET,1],
-    [5 - PCB_INNER_WIDTH_OFFSET, PCB_BACK_OFFSET],
-    [7, PCB_BACK_OFFSET],
+        [0, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
+        [0, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [0, PCB_BACK_OFFSET],
+        [1 + PCB_INNER_WIDTH_OFFSET, PCB_BACK_OFFSET],
+        [1 + PCB_INNER_WIDTH_OFFSET, 1],
+        [5 - PCB_INNER_WIDTH_OFFSET, 1],
+        [5 - PCB_INNER_WIDTH_OFFSET, PCB_BACK_OFFSET],
+        [7, PCB_BACK_OFFSET],
     // bump
-    [7, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
-    [7 - PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
-    [7, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [7, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [7 - PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
+        [7, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
     // bump
-    [7, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
-    [7 - PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
-    [7, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
-    [7,0]];
+        [7, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [7 - PCB_BOLT_SUPPORT_CLEARANCE / 1U, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / 1U],
+        [7, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / 1U],
+        [7, 0]];
 
 // keys
 
 // this is just a data object stored as an array    
 function key(
-    size = [1,1],
-    position = [0,0],
-    rotation = 0,
-    stablisers = "pcb",
-    stabliserRotation = 0) = [
+size = [1, 1],
+position = [0, 0],
+rotation = 0,
+stablisers = "pcb",
+stabliserRotation = 0) = [
     size,
     position,
     rotation,
@@ -145,33 +156,35 @@ function key(
 
 
 KEYS = [
-    key(position = [0,0]),
-    key(position = [0,1]),
-    key(position = [0,2]),
-    key(position = [1,0]),
-    key(position = [1,1]),
-    key(position = [1,2]),
-    key(position = [2,0.25]),
-    key(position = [2,1.25]),
-    key(position = [2,2.25]),
-    key(position = [3,0.37]),
-    key(position = [3,1.37]),
-    key(position = [3,2.37]),
-    key(position = [4,0.25]),
-    key(position = [4,1.25]),
-    key(position = [4,2.25]),
-    key(position = [5,0.12]),
-    key(position = [5,1.12]),
-    key(position = [5,2.12])];
+    key(position = [0, 0]),
+    key(position = [0, 1]),
+    key(position = [0, 2]),
+    key(position = [1, 0]),
+    key(position = [1, 1]),
+    key(position = [1, 2]),
+    key(position = [2, 0.25]),
+    key(position = [2, 1.25]),
+    key(position = [2, 2.25]),
+    key(position = [3, 0.37]),
+    key(position = [3, 1.37]),
+    key(position = [3, 2.37]),
+    key(position = [4, 0.25]),
+    key(position = [4, 1.25]),
+    key(position = [4, 2.25]),
+    key(position = [5, 0.12]),
+    key(position = [5, 1.12]),
+    key(position = [5, 2.12]),
+    key(position = [4.3, -0.96], size = [1, 1.25], rotation = -13),
+    key(position = [5.3, -1.08], size = [1, 1.25], rotation = -13)];
 
 STAB_SPACINGS = [
-    [2, 23.88],
-    [3, 38.10],
-    [7, 114.3],
-    [8, 133.35],
-    [9,  133.35],
-    [10, 133.35]];
-    
+        [2, 23.88],
+        [3, 38.10],
+        [7, 114.3],
+        [8, 133.35],
+        [9, 133.35],
+        [10, 133.35]];
+
 KEYCAP_BOTTOM_HEIGHT_ABOVE_PLATE = 8; // AKA the side profile bezel
 
 // bearing and housing
@@ -197,10 +210,10 @@ TOP_OF_PLATE_TO_PCB_DISTANCE = 5;
 
 // PCB bolts
 PCB_BOLTS_U = [
-    // [0.5, 3.25],
-    // [1, 1],
-    // [6, 1],
-    // [6, 3]
+// [0.5, 3.25],
+// [1, 1],
+// [6, 1],
+// [6, 3]
 ];
 PCB_BOLT_LENGTH = 6;
 
@@ -212,8 +225,8 @@ ROTARY_ABOVE_CUTOUT_SIZE = 19;
 // OLED
 // specs: https://www.banggood.com/Geekcreit-0_96-Inch-4Pin-Blue-Yellow-IIC-I2C-OLED-Display-Module-Geekcreit-for-Arduino-products-that-work-with-official-Arduino-boards-p-969144.html?utm_design=18&utm_email=1613958031_2324&utm_source=emarsys&utm_medium=Shipoutinform190813&utm_campaign=trigger-logistics&utm_content=leander&sc_src=email_2671705&sc_eh=e18979d65dcec11d1&sc_llid=27987691&sc_lid=104858042&sc_uid=IXc4uzXbsD&cur_warehouse=CN
 OLED_PCB_SIZE = [29, 27.94];
-OLED_PCB_CLEARANCE = [1,1];
-OLED_POSITION_U = [6, 4.4 + TOP_CASE_BEZEL/ 1U - ((OLED_PCB_SIZE.y * 0.5 + OLED_PCB_CLEARANCE.y) / 1U)];
+OLED_PCB_CLEARANCE = [1, 1];
+OLED_POSITION_U = [6, 4.4 + TOP_CASE_BEZEL / 1U - ((OLED_PCB_SIZE.y * 0.5 + OLED_PCB_CLEARANCE.y) / 1U)];
 OLED_PCB_THICKNESS = 1;
 OLED_SCREEN_SIZE = [26, 14];
 OLED_SCREEN_THICKNESS = 1;
@@ -233,10 +246,10 @@ DAUGHTERBOARD_BOLT_MOUNT_DIAMETER = 6;
 DAUGHTERBOARD_CORNER_RADIUS = 3.43;
 DAUGHTERBOARD_CLEARANCE = 0.5;
 DAUGHTERBOARD_BOLTS = [for(i = [
-    [-DAUGHTERBOARD_BOLT_OFFSET, -DAUGHTERBOARD_BOLT_OFFSET],
-    [-DAUGHTERBOARD_BOLT_OFFSET, +DAUGHTERBOARD_BOLT_OFFSET],
-    [+DAUGHTERBOARD_BOLT_OFFSET, +DAUGHTERBOARD_BOLT_OFFSET],
-    [+DAUGHTERBOARD_BOLT_OFFSET, -DAUGHTERBOARD_BOLT_OFFSET],
+[ - DAUGHTERBOARD_BOLT_OFFSET, - DAUGHTERBOARD_BOLT_OFFSET],
+[ - DAUGHTERBOARD_BOLT_OFFSET, + DAUGHTERBOARD_BOLT_OFFSET],
+[+ DAUGHTERBOARD_BOLT_OFFSET, + DAUGHTERBOARD_BOLT_OFFSET],
+[ + DAUGHTERBOARD_BOLT_OFFSET, - DAUGHTERBOARD_BOLT_OFFSET],
 ]) i];
 
 // M2 inserts
@@ -259,38 +272,38 @@ USB_OFFSET_Y = -2;
 
 bearing_radius = BEARING_DIAMETER * 0.5;
 
-top_case_height = 
-    + KEYCAP_BOTTOM_HEIGHT_ABOVE_PLATE
-    + TOP_OF_PLATE_TO_PCB_DISTANCE
-    + PCB_HEIGHT
-    + PCB_UNDERSIDE_CLEARANCE
-    + TOP_CASE_CLEARANCE;
+top_case_height =
++ KEYCAP_BOTTOM_HEIGHT_ABOVE_PLATE
++ TOP_OF_PLATE_TO_PCB_DISTANCE
++ PCB_HEIGHT
++ PCB_UNDERSIDE_CLEARANCE
++ TOP_CASE_CLEARANCE;
 
-plate_offset = 
-    + top_case_height
-    - KEYCAP_BOTTOM_HEIGHT_ABOVE_PLATE
-    - PLATE_THICKNESS;
+plate_offset =
++ top_case_height
+- KEYCAP_BOTTOM_HEIGHT_ABOVE_PLATE
+- PLATE_THICKNESS;
 
 daughterboard_offset =
-    + plate_offset
-    + PLATE_THICKNESS
-    + TRACKBALL_HEIGHT_ABOVE_PLATE
-    - TRACKBALL_DIAMETER * 0.5 
-    - SENSOR_CLEARANCE 
-    - SENSOR_COVER_HIEGHT 
-    - DAUGHTERBOARD_THICKNESS;
++ plate_offset
++ PLATE_THICKNESS
++ TRACKBALL_HEIGHT_ABOVE_PLATE
+- TRACKBALL_DIAMETER * 0.5
+- SENSOR_CLEARANCE
+- SENSOR_COVER_HIEGHT
+- DAUGHTERBOARD_THICKNESS;
 
 trackball_to_ring =
-    - TRACKBALL_HEIGHT_ABOVE_PLATE
-    + KEYCAP_BOTTOM_HEIGHT_ABOVE_PLATE
-    + TRACKBALL_RING_HEIGHT_ABOVE_KEYCAP_BOTTOM;   
+- TRACKBALL_HEIGHT_ABOVE_PLATE
++ KEYCAP_BOTTOM_HEIGHT_ABOVE_PLATE
++ TRACKBALL_RING_HEIGHT_ABOVE_KEYCAP_BOTTOM;
 
-trackball_ring_radius = 
-    sqrt(
-        (TRACKBALL_DIAMETER * TRACKBALL_DIAMETER) / 4 -
-        trackball_to_ring * trackball_to_ring)
-        + TRACKBALL_RING_BEZEL 
-        + TRACKBALL_CLEARANCE;
+trackball_ring_radius =
+sqrt(
+(TRACKBALL_DIAMETER * TRACKBALL_DIAMETER) / 4 -
+trackball_to_ring * trackball_to_ring)
++ TRACKBALL_RING_BEZEL
++ TRACKBALL_CLEARANCE;
 
 diffuser_inner_radius = trackball_ring_radius + TRACKBALL_RING_BOTOM_BEZEL - TRACKBALL_RING_BEZEL;
 diffuser_outer_radius = diffuser_inner_radius + DIFFUSER_WIDTH;
