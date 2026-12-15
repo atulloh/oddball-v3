@@ -12,7 +12,7 @@ use<../modules/pcb-outline.scad>;
 
 module topCase() {
 
-    rotate([TYPING_ANGLE, 0, 0]) {
+    rotate([0, -HAND_ROTATION_Z, 0]) {
 
         difference() {
             union() {
@@ -45,8 +45,7 @@ module topCase() {
                                 tiny = 0.005;
                                 translate([0, 0, -tiny])
                                     linear_extrude(plate_offset + tiny * 2)
-                                        offset(-0.5)
-                                            polygon(TOP_CASE_OUTLINE_U * 1U);
+                                        polygon(TOP_CASE_OUTLINE_U * 1U);
                             }
                         }
                     }
@@ -98,14 +97,14 @@ module topCase() {
                         translate([0.5, 3.25] * 1U)
                             linear_extrude(pcb_support_height)
                                 circle(d = CASE_BOLT_SUPPOT_DIAMETER);
-                }
 
-                // case bolt supports
-                union() {
-                    for (bolt = CASE_BOLTS) {
-                        translate(bolt[0])
-                            linear_extrude(plate_offset)
-                                circle(d = CASE_BOLT_SUPPOT_DIAMETER);
+                    // case bolt supports
+                    union() {
+                        for (bolt = CASE_BOLTS) {
+                            translate(bolt[0])
+                                linear_extrude(plate_offset)
+                                    circle(d = CASE_BOLT_SUPPOT_DIAMETER);
+                        }
                     }
                 }
             }
@@ -116,17 +115,16 @@ module topCase() {
                     translate([0.5, 3.25] * 1U)
                         linear_extrude(PCB_BOLT_LENGTH - DAUGHTERBOARD_THICKNESS + 1 + TOLERENCE)
                             circle(d = M2_HOLE_DIAMETER);
-            }
 
-            for (bolt = CASE_BOLTS)
-            translate(bolt[0])
-                translate([0, 0, -0.005])
-                    cylinder(d = M2_HOLE_DIAMETER, h = CASE_BOLT_THREAD_DEPTH);
+                for (bolt = CASE_BOLTS)
+                translate(bolt[0])
+                    translate([0, 0, -0.005])
+                        cylinder(d = M2_HOLE_DIAMETER, h = CASE_BOLT_THREAD_DEPTH);
+            }
         }
     }
 }
 
-topCase();
-
-if (DEBUG)
 %bottomCase();
+
+topCase();

@@ -54,8 +54,8 @@ PLATE_OUTLINE_U = [
         [2, 0.00]];
 
 // top case
-TOP_CASE_BEZEL = 6;
-TOP_CASE_CLEARANCE = 2.75;
+TOP_CASE_BEZEL = 5;
+TOP_CASE_CLEARANCE = 2;
 // TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
 TOP_CASE_OUTLINE_U = [
         [0, 0.00],
@@ -70,20 +70,13 @@ TOP_CASE_OUTLINE_U = [
         [5.15, -1.2],
         [0, 0.00]];
 
-amt = 0.5;
-TOP_CASE_BOTTOM_OUTLINE_U = [
-        TOP_CASE_OUTLINE_U[0] - [amt / 1U, 0],
-        TOP_CASE_OUTLINE_U[1] + [amt / 1U, 0],
-        TOP_CASE_OUTLINE_U[2] + [amt / 1U, 0],
-        TOP_CASE_OUTLINE_U[3] - [amt / 1U, 0]];
-
 // case bolts
 CASE_BOLT_DIAMETER = 2.4;
 CASE_BOLT_HEAD_DIAMETER = 4;
 CASE_BOLT_HEAD_HEIGHT = 1.5;
-CASE_BOLT_X_OFFSET = -1.5;
-CASE_BOLT_FRONT_Y_OFFSET = PLATE_BEZEL + 1U;
-CASE_BOLT_REAR_Y_OFFSET = PLATE_BEZEL;
+CASE_BOLT_X_OFFSET = 0;//-1.5;
+CASE_BOLT_FRONT_Y_OFFSET = 0;// PLATE_BEZEL + 1U;
+CASE_BOLT_REAR_Y_OFFSET = 0;// PLATE_BEZEL;
 CASE_BOLT_LONG_LENGTH = 16;
 CASE_BOLT_SHORT_LENGTH = 6.5;
 CASE_BOLT_THREAD_DEPTH = 3.5;
@@ -98,16 +91,16 @@ length = 0) = [
 
 CASE_BOLTS = [
     caseBolt(
-                [0, 0] * 1U + [+CASE_BOLT_X_OFFSET, CASE_BOLT_FRONT_Y_OFFSET],
+                [1, 0] * 1U + [0, 0],
     CASE_BOLT_SHORT_LENGTH),
     caseBolt(
-                [0, 3.8] * 1U + [+CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
+                [1, 3] * 1U + [0,0],
     CASE_BOLT_LONG_LENGTH),
     caseBolt(
-                [7, 0] * 1U + [-CASE_BOLT_X_OFFSET, CASE_BOLT_FRONT_Y_OFFSET],
+                [5, -1] * 1U + [0,0],
     CASE_BOLT_SHORT_LENGTH),
     caseBolt(
-                [7, 3.8] * 1U + [-CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
+                [5, 3] * 1U + [-CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
     CASE_BOLT_LONG_LENGTH)];
 
 PCB_BOLT_SUPPORT_CLEARANCE = 2.5;
