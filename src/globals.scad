@@ -2,7 +2,7 @@
 // angles are in degrees
 
 // drawing options
-DEBUG = true;
+DEBUG = false;
 DRAW_HIGH_RES = true;
 HIGH_RES = 70;
 LOW_RES = 10;
@@ -67,8 +67,7 @@ TOP_CASE_OUTLINE_U = [
         [6, 3.12],
         [6.425, -0.12],
         [6.15, -1.3],
-        [5.15, -1.2],
-        [0, 0.00]];
+        [5.15, -1.2]];
 
 // case bolts
 CASE_BOLT_DIAMETER = 2.4;

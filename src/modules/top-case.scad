@@ -125,6 +125,7 @@ module topCase() {
     }
 }
 
-%bottomCase();
+%translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0])
+    bottomCase();
 
 topCase();

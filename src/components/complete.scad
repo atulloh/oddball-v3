@@ -7,7 +7,7 @@ use<../modules/keycap.scad>;
 topCase();
 bottomCase();
 
-rotate([0, -HAND_ROTATION_Z, 0]) {
+*rotate([0, -HAND_ROTATION_Z, 0]) {
     translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
 
         for (key = KEYS) {
