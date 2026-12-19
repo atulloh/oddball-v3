@@ -9,8 +9,7 @@ use<../modules/daughterboard.scad>;
 use<../modules/bottom-case.scad>;
 use<../modules/pcb-outline.scad>;
 
-
-module topCase() {
+module topCase(keys = []) {
 
     rotate([0, -HAND_ROTATION_Z, 0]) {
 
@@ -28,8 +27,12 @@ module topCase() {
 
                                     // main slab
                                     linear_extrude(top_case_height)
-                                        offset(delta = TOP_CASE_BEZEL + PLATE_BEZEL)
+                                        offset(delta = TOP_CASE_BEZEL + PLATE_BEZEL) {
                                             polygon(TOP_CASE_OUTLINE_U * 1U);
+                                            translate(TRACKBALL_POSITION_U * 1U){
+                                                circle(d = TRACKBALL_DIAMETER);
+                                            }
+                                        }
                                 }
 
                                 // plate cutouts
@@ -46,6 +49,16 @@ module topCase() {
                                 translate([0, 0, -tiny])
                                     linear_extrude(plate_offset + tiny * 2)
                                         polygon(TOP_CASE_OUTLINE_U * 1U);
+                                        
+                                // trackball
+                                translate([
+                                    TRACKBALL_POSITION_U.x * 1U,
+                                    TRACKBALL_POSITION_U.y * 1U,
+                                    PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5 + 5 // TOOD: switch to pmw + offset
+                                    ]){
+                                    
+                                    sphere(d = TRACKBALL_DIAMETER + TRACKBALL_CLEARANCE * 2);
+                                }                                
                             }
                         }
                     }
@@ -70,7 +83,7 @@ module topCase() {
                     if (DEBUG) {
 
                         %translate([0, 0,
-                                        +plate_offset
+                                        + plate_offset
                                         + PLATE_THICKNESS
                                     - TOP_OF_PLATE_TO_PCB_DISTANCE
                                 - 1.6])
@@ -90,6 +103,16 @@ module topCase() {
                                             keycap(size, $fn = LOW_RES);
                                         }
                         }
+                        
+                        // trackball
+                        %translate([
+                            TRACKBALL_POSITION_U.x * 1U,
+                            TRACKBALL_POSITION_U.y * 1U,
+                            PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5 + 5 // TOOD: switch to pmw + offset
+                            ]){
+                            
+                            sphere(d = TRACKBALL_DIAMETER);
+                        }    
                     }
 
                     // pcb bolt support
@@ -128,4 +151,4 @@ module topCase() {
 %translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0])
     bottomCase();
 
-topCase();
+topCaseRight();

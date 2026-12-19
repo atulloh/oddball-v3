@@ -2,7 +2,7 @@
 // angles are in degrees
 
 // drawing options
-DEBUG = false;
+DEBUG = true;
 DRAW_HIGH_RES = true;
 HIGH_RES = 70;
 LOW_RES = 10;
@@ -40,8 +40,34 @@ PLATE_OUTLINE_U = [
         [5, 3.12],
         [6, 3.12],
         [6, -0.025],
-        [6.425, -0.12],
-        [6.15, -1.3],
+       // [6.425, -0.12],
+        //[6.15, -1.3],
+        [5.19, -1.075],
+        [5.16, -1.2],
+        [4.16, -0.96],
+        [4.45, 0.25],
+        [4, 0.25],
+        [4, 0.37],
+        [3, 0.37],
+        [3, 0.25],
+        [2, 0.25],
+        [2, 0.00]];
+PLATE_OUTLINE_U = [
+        [0, 0.00],
+        [0, 3.00],
+        [2, 3.00],
+        [2, 3.25],
+        [3, 3.25],
+        [3, 3.37],
+        [4, 3.37],
+        [4, 3.25],
+        [5, 3.25],
+        [5, 3.12],
+        [6, 3.12],
+        [6, -0.025],
+        [5.45, -0.025],
+       // [6.425, -0.12],
+        //[6.15, -1.3],
         [5.19, -1.075],
         [5.16, -1.2],
         [4.16, -0.96],
@@ -166,8 +192,8 @@ KEYS = [
     key(position = [5, 0.12]),
     key(position = [5, 1.12]),
     key(position = [5, 2.12]),
-    key(position = [4.3, -0.96], size = [1, 1.25], rotation = -13),
-    key(position = [5.3, -1.08], size = [1, 1.25], rotation = -13)];
+    key(position = [4.3, -0.96], size = [1, 1.25], rotation = -13)];
+  //  key(position = [5.3, -1.08], size = [1, 1.25], rotation = -13)];
 
 STAB_SPACINGS = [
         [2, 23.88],
@@ -189,8 +215,8 @@ BEARING_ANGLE = 26;
 // trackball
 TRACKBALL_RING_BEZEL = 3;
 TRACKBALL_RING_BOTOM_BEZEL = 5.75;
-TRACKBALL_DIAMETER = 50.8;
-TRACKBALL_POSITION_U = [3, 3];
+TRACKBALL_DIAMETER = 25;
+TRACKBALL_POSITION_U = [6, -0.75];
 TRACKBALL_HEIGHT_ABOVE_PLATE = 17 - 0.5; // measured from trackball centre
 TRACKBALL_RING_HEIGHT_ABOVE_KEYCAP_BOTTOM = 11;
 TRACKBALL_CLEARANCE = 1.5;

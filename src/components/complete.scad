@@ -1,10 +1,10 @@
 include<../globals.scad>;
-use<../modules/top-case.scad>;
+use<../modules/top-case-left.scad>;
 use<../modules/bottom-case.scad>;
 use<../modules/mx-switch.scad>;
 use<../modules/keycap.scad>;
 
-topCase();
+topCaseLeft();
 bottomCase();
 
 *rotate([0, -HAND_ROTATION_Z, 0]) {
