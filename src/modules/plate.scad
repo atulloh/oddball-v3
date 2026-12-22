@@ -20,9 +20,9 @@ module plate(
             stablisers = key[3];
             stab_rotation = key[4];
             
-            translate((position + [0.5,0.5]) * 1U)
+            translate((position + [0.5,0.5]) * UNIT)
                 rotate([0,0,rotation])
-                    translate(-size * 0.5 * 1U)
+                    translate(-size * 0.5 * UNIT)
                         mx_cutout(
                             size = size,
                             stablisers = stablisers,
@@ -33,5 +33,5 @@ module plate(
 
 linear_extrude(10)
     plate(
-        outline = PLATE_OUTLINE_U * 1U,
+        outline = PLATE_OUTLINE_U * UNIT,
         keys = KEYS);

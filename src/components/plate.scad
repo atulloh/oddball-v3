@@ -7,14 +7,14 @@ use<../modules/plate-extension.scad>;
 translate([0,0, PLATE_THICKNESS - 1.5])
     linear_extrude(1.5)
         plate(
-            outline = PLATE_OUTLINE_U * 1U,
+            outline = PLATE_OUTLINE_U * UNIT,
             keys = KEYS,
             bezel = PLATE_BEZEL,
             $fn = 100);
 
 linear_extrude(PLATE_THICKNESS - 1.5)
     plateExtension(
-        outline = PLATE_OUTLINE_U * 1U,
+        outline = PLATE_OUTLINE_U * UNIT,
         keys = KEYS,
         bezel = PLATE_BEZEL,
         $fn = 100);
@@ -27,9 +27,9 @@ if(DEBUG)
         stabRotation = key[4];
 
         translate([0,0, PLATE_THICKNESS])
-            translate((position + [0.5,0.5]) * 1U)
+            translate((position + [0.5,0.5]) * UNIT)
                 rotate([0,0, max(rotation, stabRotation)])
-                    translate(-[0.5,0.5] * 1U){
+                    translate(-[0.5,0.5] * UNIT){
                         mx_switch();
                         keycap(size);
                     }

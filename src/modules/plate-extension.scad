@@ -24,9 +24,9 @@ module plateExtension(
             stablisers = key[3];
             stabliser_rotation = key[4];
             
-            translate((position + [0.5,0.5]) * 1U)
+            translate((position + [0.5,0.5]) * UNIT)
                 rotate([0,0,rotation]){
-                    translate(-size * 0.5 * 1U)
+                    translate(-size * 0.5 * UNIT)
                         mx_cutout(
                             size = size,
                             stablisers = stablisers,
@@ -63,17 +63,17 @@ module plateExtension(
                         rotate([0,0, stabliser_rotation]){
                             translate([-stab_spacing[1] * 0.5, 0])
                                 squircle(
-                                    size = [8, 1U + extra],
+                                    size = [8, UNIT + extra],
                                     radius = MX_CUTOUT_CORNER_RADIUS,
                                     center = true);
                             translate([stab_spacing[1] * 0.5, 0])
                                 squircle(
-                                    size = [8, 1U + extra], 
+                                    size = [8, UNIT + extra], 
                                     radius = MX_CUTOUT_CORNER_RADIUS,
                                     center = true);      
-                            translate([0, -1U * 0.25 - extra * 0.5])
+                            translate([0, -UNIT * 0.25 - extra * 0.5])
                                 squircle(
-                                    size = [1U, 1U * 0.5], 
+                                    size = [UNIT, UNIT * 0.5], 
                                     radius = MX_CUTOUT_CORNER_RADIUS,
                                     center = true);      
                         }
@@ -84,5 +84,5 @@ module plateExtension(
 }
 
 plateExtension(
-    outline = [[0,0], [0,1U], [1U,1U], [1U,0]],
+    outline = [[0,0], [0,UNIT], [UNIT,UNIT], [UNIT,0]],
     keys = [key()]);

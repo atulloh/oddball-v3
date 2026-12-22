@@ -9,12 +9,12 @@ module pcbKeys(){
         position = key[1];
         rotation = key[2];
 
-        translate((position + [0.5,0.5]) * 1U)
+        translate((position + [0.5,0.5]) * UNIT)
             rotate([0,0,rotation])
                 square([MX_CUTOUT_WIDTH, MX_CUTOUT_WIDTH], center = true);
     }
 
-    translate(ROTARY_POSITION_U * 1U + [1,1] * (1U - MX_CUTOUT_WIDTH) * 0.5)
+    translate(ROTARY_POSITION_U * UNIT + [1,1] * (UNIT - MX_CUTOUT_WIDTH) * 0.5)
         square([MX_CUTOUT_WIDTH, MX_CUTOUT_WIDTH]);
 
 }

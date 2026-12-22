@@ -9,7 +9,7 @@ function sum(v, i = 0, r = 0) = i < len(v) ? sum(v, i + 1, r + v[i]) : r;
 // functions to calculate 2D outlines vertices for Cherry style stablisers plate cutouts
 
 function plateBelow3UStabs(width) = [
-    [width * 1U * 0.5, +4.73],
+    [width * UNIT * 0.5, +4.73],
     [+3.325, +4.73],
     [+3.325, +5.53],
     [-3.325, +5.53],
@@ -24,10 +24,10 @@ function plateBelow3UStabs(width) = [
     [+1.500, -6.77],
     [+3.325, -6.77],
     [+3.325, -5.97],
-    [width * 1U * 0.5, -5.97]];
+    [width * UNIT * 0.5, -5.97]];
 
 function plateEqualOrAbove3UStabs(width) = [
-    [width * 1U * 0.5, +2.30],
+    [width * UNIT * 0.5, +2.30],
     [+3.325, +2.30],
     [+3.325, +5.53],
     [-3.325, +5.53],
@@ -42,7 +42,7 @@ function plateEqualOrAbove3UStabs(width) = [
     [+1.500, -6.77],
     [+3.325, -6.77],
     [+3.325, -2.30],
-    [width * 1U * 0.5, -2.30]];    
+    [width * UNIT * 0.5, -2.30]];    
 
 function pcbStabs() = [
     [+3.325, +5.53],
@@ -55,8 +55,8 @@ module mx_cutout(
     stablisers = "plate",
     stabliserRotation = 0){
     
-    // translate into centred 1U space
-    translate(size * 1U * 0.5){
+    // translate into centred UNIT space
+    translate(size * UNIT * 0.5){
 
         // main cutout
         squircle(
@@ -147,7 +147,7 @@ module mx_cutout(
         }
                 
         *if(DEBUG)
-            %translate([1,1] * 1U * -0.5){
+            %translate([1,1] * UNIT * -0.5){
                 mx_switch($fn = 10);
                 keycap(size, $fn = 10);
             }
@@ -172,10 +172,10 @@ example_sizes = [
 spacing = 2;
 
 for (i = [0 : len(example_sizes) - 1]){
-    translate([0, (sum([for(j = [0 : i]) example_sizes[j].y]) - example_sizes[i].y) * 1U + i * spacing]){
+    translate([0, (sum([for(j = [0 : i]) example_sizes[j].y]) - example_sizes[i].y) * UNIT + i * spacing]){
         difference(){
-            square([example_sizes[i].x + 1, example_sizes[i].y] * 1U);
-            translate([1U * 0.5, 0])
+            square([example_sizes[i].x + 1, example_sizes[i].y] * UNIT);
+            translate([UNIT * 0.5, 0])
                 mx_cutout(example_sizes[i]);
         }
     }

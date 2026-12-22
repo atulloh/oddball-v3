@@ -1,7 +1,7 @@
 include<../globals.scad>;
 use <shapes.scad>;
 
-// draws a rough Cherry MX style switch at 0,0 1U space
+// draws a rough Cherry MX style switch at 0,0 UNIT space
 module mx_switch(){
     
     ringWidth = 15.6;
@@ -49,7 +49,7 @@ module mx_switch(){
                     squircle([bottomBottomWidth,bottomBottomWidth], 1.0);
     }
 
-    translate([1U * 0.5, 1U * 0.5, 0]){
+    translate([UNIT * 0.5, UNIT * 0.5, 0]){
         switch_stem();
         switch_top();
         switch_middle();

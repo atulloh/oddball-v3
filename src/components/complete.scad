@@ -16,9 +16,9 @@ bottomCase();
             rotation = key[2];
 
             translate([0, 0, plate_offset + PLATE_THICKNESS])
-                translate((position + [0.5, 0.5]) * 1U)
+                translate((position + [0.5, 0.5]) * UNIT)
                     rotate([0, 0, rotation])
-                        translate(-[0.5, 0.5] * 1U) {
+                        translate(-[0.5, 0.5] * UNIT) {
                             mx_switch($fn = LOW_RES);
                             keycap(size, $fn = LOW_RES);
                         }

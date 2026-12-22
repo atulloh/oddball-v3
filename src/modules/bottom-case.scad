@@ -25,8 +25,8 @@ module bottomCase() {
 
     case_space_verts =
         [for (p = TOP_CASE_OUTLINE_U) [
-                p.x * 1U,// + (sign(p.x - max_outline_u_x * 0.5) > 0 ? coverage + 0.5 : -coverage - 0.5),
-                p.y * 1U]];// + (sign(p.y - max_outline_u_y * 0.5) > 0 ? coverage : -coverage + 4) + TOP_CASE_BEZEL + PLATE_BEZEL]];
+                p.x * UNIT,// + (sign(p.x - max_outline_u_x * 0.5) > 0 ? coverage + 0.5 : -coverage - 0.5),
+                p.y * UNIT]];// + (sign(p.y - max_outline_u_y * 0.5) > 0 ? coverage : -coverage + 4) + TOP_CASE_BEZEL + PLATE_BEZEL]];
 
     world_space_verts =
         [for (p = case_space_verts) [
@@ -66,7 +66,7 @@ module bottomCase() {
                 //                    projection()
                 //                        rotate([0, -HAND_ROTATION_Z, 0])
                 //                            linear_extrude(0.001)
-                //                                polygon(TOP_CASE_OUTLINE_U * 1U);
+                //                                polygon(TOP_CASE_OUTLINE_U * UNIT);
             }
 
             // This was a temporary visual clipping plane; it removed part of
