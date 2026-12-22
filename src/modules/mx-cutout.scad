@@ -66,31 +66,41 @@ module mx_cutout(
 
         // main cutout notches        
         notch_width = 3.5;
-        notch_depth = 2;
+        notch_depth = 1;
         notch_offset = notch_width * 0.5 + 0.98;
 
         notches = [
-          [-MX_CUTOUT_WIDTH * 0.5, + MX_CUTOUT_WIDTH * 0.5 - notch_offset],
-          [-MX_CUTOUT_WIDTH * 0.5, - MX_CUTOUT_WIDTH * 0.5 + notch_offset],
-          [+MX_CUTOUT_WIDTH * 0.5, - MX_CUTOUT_WIDTH * 0.5 + notch_offset],
-          [+MX_CUTOUT_WIDTH * 0.5, + MX_CUTOUT_WIDTH * 0.5 - notch_offset],
+          [-MX_CUTOUT_WIDTH * 0.5, + MX_CUTOUT_WIDTH * 0.5 - notch_offset, 0],
+          [-MX_CUTOUT_WIDTH * 0.5, - MX_CUTOUT_WIDTH * 0.5 + notch_offset, 0],
+          [+MX_CUTOUT_WIDTH * 0.5, - MX_CUTOUT_WIDTH * 0.5 + notch_offset, 180],
+          [+MX_CUTOUT_WIDTH * 0.5, + MX_CUTOUT_WIDTH * 0.5 - notch_offset, 180],
         ];
 
-        union(){
-            for (notch = notches)
-                translate(notch){
-                    squircle(
-                        size = [notch_depth, notch_width], 
-                        radius = MX_CUTOUT_CORNER_RADIUS,
+        for (notch = notches)
+            translate([notch.x, notch.y]){
+                rotate([0,0,notch.z]) {
+                    *squircle(
+                    size = [notch_depth, notch_width],
+                    radius = MX_CUTOUT_CORNER_RADIUS,
+                    center = true);
+
+                    translate([-notch_depth * 0.375, 0])
+                        square(
+                        size = [notch_depth * 0.75, notch_width],
                         center = true);
 
-                    translate([0, notch_width * 0.5])
-                        rotate([0, 0, 0])
-                            inverseCorner(radius = notch_depth * 0.25);
+                    translate([-notch_depth * 0.875, 0])
+                        square(
+                        size = [notch_depth*0.25, notch_width - notch_depth * 0.5],
+                        center = true);
 
-                    translate([0, -notch_width * 0.5])
+                    translate([-notch_depth, notch_width * 0.5 - 0])
                         rotate([0, 0, -90])
-                            inverseCorner(radius = notch_depth * 0.25);
+                            corner(radius = notch_depth * 0.25);
+
+                    translate([-notch_depth, -notch_width * 0.5])
+                        rotate([0, 0, 0])
+                            corner(radius = notch_depth * 0.25);
 
                     translate([0, notch_width * 0.5])
                         rotate([0, 0, 90])
@@ -100,7 +110,7 @@ module mx_cutout(
                         rotate([0, 0, 180])
                             inverseCorner(radius = notch_depth * 0.25);
                 }
-        }
+            }
 
         // stablisers
 
@@ -146,7 +156,7 @@ module mx_cutout(
             }
         }
                 
-        *if(DEBUG)
+        if(DEBUG)
             %translate([1,1] * UNIT * -0.5){
                 mx_switch($fn = 10);
                 keycap(size, $fn = 10);

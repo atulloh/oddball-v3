@@ -2,7 +2,7 @@
 // angles are in degrees
 
 // drawing options
-DEBUG = true;
+DEBUG = false;
 DRAW_HIGH_RES = true;
 HIGH_RES = 70;
 LOW_RES = 10;
