@@ -9,13 +9,13 @@ use<../modules/daughterboard.scad>;
 use<../modules/bottom-case.scad>;
 use<../modules/pcb-outline.scad>;
 
-module topCase(keys = []) {
+module topCaseRight(keys = []) {
 
     rotate([0, -HAND_ROTATION_Z, 0]) {
 
         difference() {
             union() {
-                translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
+                translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
 
                     // we are now working in the plate plane with UNIT 0,0
 
@@ -28,11 +28,21 @@ module topCase(keys = []) {
                                     // main slab
                                     linear_extrude(top_case_height)
                                         offset(delta = TOP_CASE_BEZEL + PLATE_BEZEL) {
-                                            polygon(TOP_CASE_OUTLINE_U * UNIT);
-                                            translate(TRACKBALL_POSITION_U * UNIT){
-                                                circle(d = TRACKBALL_DIAMETER);
+                                            hull() {
+                                                polygon(TOP_CASE_OUTLINE_U * UNIT);
+                                                translate(TRACKBALL_POSITION_U * UNIT) {
+                                                    circle(r = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE );
+                                                }
                                             }
                                         }
+                                    
+                                    translate([TRACKBALL_POSITION_U.x * UNIT,TRACKBALL_POSITION_U.y * UNIT, top_case_height ]){
+                                        cylinder(
+                                            h = 5, 
+                                            r1 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + TOP_CASE_BEZEL + PLATE_BEZEL - 2.7,
+                                            r2 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + 2, 
+                                            center = false);
+                                    }
                                 }
 
                                 // plate cutouts
@@ -54,11 +64,22 @@ module topCase(keys = []) {
                                 translate([
                                     TRACKBALL_POSITION_U.x * UNIT,
                                     TRACKBALL_POSITION_U.y * UNIT,
-                                    PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5 + 5 // TOOD: switch to pmw + offset
-                                    ]){
-                                    
-                                    sphere(d = TRACKBALL_DIAMETER + TRACKBALL_CLEARANCE * 2);
-                                }                                
+                                    0]){
+                                        // TOOD: switch to pmw + offset
+                                        translate([0,0, PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + 5])
+                                            sphere(d = TRACKBALL_DIAMETER + TRACKBALL_CLEARANCE * 2);
+                                        
+                                        translate([0,0, SENSOR_COVER_HIEGHT])
+                                            // laser channel
+                                            linear_extrude(top_case_height){
+                                                reduction = 4;
+                                                squircle(
+                                                size = SENSOR_LENS_SIZE - [reduction, reduction],
+                                                radius = 5,
+                                                center = true
+                                                );
+                                            }
+                                }
                             }
                         }
                     }
@@ -148,7 +169,7 @@ module topCase(keys = []) {
     }
 }
 
-%translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0])
-    bottomCase();
+if(DEBUG)
+    %bottomCase();
 
 topCaseRight();

@@ -79,10 +79,6 @@ module mx_cutout(
         for (notch = notches)
             translate([notch.x, notch.y]){
                 rotate([0,0,notch.z]) {
-                    *squircle(
-                    size = [notch_depth, notch_width],
-                    radius = MX_CUTOUT_CORNER_RADIUS,
-                    center = true);
 
                     translate([-notch_depth * 0.375, 0])
                         square(
@@ -101,14 +97,6 @@ module mx_cutout(
                     translate([-notch_depth, -notch_width * 0.5])
                         rotate([0, 0, 0])
                             corner(radius = notch_depth * 0.25);
-
-                    translate([0, notch_width * 0.5])
-                        rotate([0, 0, 90])
-                            inverseCorner(radius = notch_depth * 0.25);
-
-                    translate([0, -notch_width * 0.5])
-                        rotate([0, 0, 180])
-                            inverseCorner(radius = notch_depth * 0.25);
                 }
             }
 
@@ -155,12 +143,6 @@ module mx_cutout(
                 }
             }
         }
-                
-        if(DEBUG)
-            %translate([1,1] * UNIT * -0.5){
-                mx_switch($fn = 10);
-                keycap(size, $fn = 10);
-            }
     }    
 }
 

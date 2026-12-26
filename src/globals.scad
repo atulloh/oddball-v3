@@ -2,7 +2,7 @@
 // angles are in degrees
 
 // drawing options
-DEBUG = false;
+DEBUG = true;
 DRAW_HIGH_RES = true;
 HIGH_RES = 70;
 LOW_RES = 10;
@@ -81,7 +81,7 @@ PLATE_OUTLINE_U = [
 
 // top case
 TOP_CASE_BEZEL = 5;
-TOP_CASE_CLEARANCE = 2;
+TOP_CASE_CLEARANCE = 0;
 // TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
 TOP_CASE_OUTLINE_U = [
         [0, 0.00],
@@ -216,7 +216,7 @@ BEARING_ANGLE = 26;
 TRACKBALL_RING_BEZEL = 3;
 TRACKBALL_RING_BOTOM_BEZEL = 5.75;
 TRACKBALL_DIAMETER = 25;
-TRACKBALL_POSITION_U = [6, -0.75];
+TRACKBALL_POSITION_U = [6.3, -1];
 TRACKBALL_HEIGHT_ABOVE_PLATE = 17 - 0.5; // measured from trackball centre
 TRACKBALL_RING_HEIGHT_ABOVE_KEYCAP_BOTTOM = 11;
 TRACKBALL_CLEARANCE = 1.5;

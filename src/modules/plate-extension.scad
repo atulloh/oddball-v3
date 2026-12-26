@@ -3,7 +3,7 @@ include<./mx-cutout.scad>;
 include<./shapes.scad>;
 
 notch_width = 8;
-notch_depth = 2;
+notch_depth = 1;
 
 module plateExtension(
     outline = [],
@@ -34,25 +34,9 @@ module plateExtension(
 
                     // switch notches
                     squircle(
-                        size = [notch_width, MX_CUTOUT_WIDTH + notch_depth],
+                        size = [notch_width, MX_CUTOUT_WIDTH + notch_depth * 2],
                         radius = MX_CUTOUT_CORNER_RADIUS,
                         center = true);
-                    
-                        translate([-notch_width * 0.5, MX_CUTOUT_WIDTH * 0.5])
-                            rotate([0, 0, 90])
-                                inverseCorner(radius = notch_depth * 0.25);
-                    
-                        translate([notch_width * 0.5, MX_CUTOUT_WIDTH * 0.5])
-                            rotate([0, 0, 0])
-                                inverseCorner(radius = notch_depth * 0.25);
-                    
-                        translate([-notch_width * 0.5, -MX_CUTOUT_WIDTH * 0.5])
-                            rotate([0, 0, 180])
-                                inverseCorner(radius = notch_depth * 0.25);
-                    
-                        translate([notch_width * 0.5, -MX_CUTOUT_WIDTH * 0.5])
-                            rotate([0, 0, -90])
-                                inverseCorner(radius = notch_depth * 0.25);
 
                     // stab opening
                     stab_spacing = [for(i = STAB_SPACINGS) if (floor(size.x) == i.x) i][0];
