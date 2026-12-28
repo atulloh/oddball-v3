@@ -28,12 +28,7 @@ module topCaseRight(keys = []) {
                                     // main slab
                                     linear_extrude(top_case_height)
                                         offset(delta = TOP_CASE_BEZEL + PLATE_BEZEL) {
-                                            hull() {
-                                                polygon(TOP_CASE_OUTLINE_U * UNIT);
-                                                translate(TRACKBALL_POSITION_U * UNIT) {
-                                                    circle(r = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE );
-                                                }
-                                            }
+                                            polygon(TOP_CASE_OUTLINE_U * UNIT);
                                         }
                                     
                                     translate([TRACKBALL_POSITION_U.x * UNIT,TRACKBALL_POSITION_U.y * UNIT, top_case_height ]){
@@ -57,8 +52,18 @@ module topCaseRight(keys = []) {
                                 // below plate cutout
                                 tiny = 0.005;
                                 translate([0, 0, -tiny])
-                                    linear_extrude(plate_offset + tiny * 2)
+                                    linear_extrude(plate_offset + tiny * 2) {
                                         polygon(TOP_CASE_OUTLINE_U * UNIT);
+
+                                        translate([TRACKBALL_POSITION_U.x * UNIT,TRACKBALL_POSITION_U.y * UNIT, top_case_height ])
+                                        {
+//                                            circle(
+//                                            r1 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + TOP_CASE_BEZEL +
+//                                                PLATE_BEZEL - 2.7,
+//                                            r2 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + 2,
+//                                            center = false);
+                                        }
+                                    }
                                         
                                 // trackball
                                 translate([

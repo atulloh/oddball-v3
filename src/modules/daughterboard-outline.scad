@@ -1,18 +1,18 @@
 include <../globals.scad>;
+use<../modules/shapes.scad>;
 
 module daughterboardOutline(){
     difference(){
         
         // daughterboard PCB
-        circle(r = diffuser_outer_radius - DAUGHTERBOARD_CLEARANCE);
-        
-        translate([-diffuser_outer_radius * 0.5, diffuser_outer_radius + USB_OFFSET_Y - DAUGHTERBOARD_CLEARANCE, 0])
-            square(diffuser_outer_radius);
+        squircle(DAUGHTERBOARD_SIZE, 4, true);
 
         // bolt cutouts
-        for(bolt = DAUGHTERBOARD_BOLTS)
-            translate(bolt)
-                circle(d = CASE_BOLT_DIAMETER);
+        translate([-DAUGHTERBOARD_BOLT_OFFSET, 0])
+            circle(d = CASE_BOLT_DIAMETER);
+        
+        translate([DAUGHTERBOARD_BOLT_OFFSET, 0])
+            circle(d = CASE_BOLT_DIAMETER);
     }
 }
 

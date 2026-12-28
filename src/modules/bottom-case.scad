@@ -1,7 +1,8 @@
 include<../globals.scad>;
 use<../modules/shapes.scad>;
-use<../modules/top-case.scad>;
+use<../modules/top-case-left.scad>;
 use<../modules/daughterboard.scad>;
+use<../modules/daughterboard-outline.scad>;
 use<../modules/engraving.scad>;
 
 module bottomCase(){
@@ -63,21 +64,74 @@ module bottomCase(){
 
     vertices = concat(floor_verts, world_space_verts);
 
-    translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0])
-        polyhedron(vertices, faces);
-    
-    rotate([0,-HAND_ROTATION_Z,0]){
+    difference() {
+        union() {
+            translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0])
+                polyhedron(vertices, faces);
 
-        translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]){
-            linear_extrude(1)
-                offset(-TOLERENCE){
-                    polygon(TOP_CASE_OUTLINE_U * UNIT);
+            rotate([0, -HAND_ROTATION_Z, 0]) {
+
+                translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
+                    linear_extrude(1)
+                        offset(-TOLERENCE) {
+                            polygon(TOP_CASE_OUTLINE_U * UNIT);
+                        }
                 }
+            }
+        }
+
+        translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
+            // Daughterboard
+            translate([0,0,DAUGHTERBOARD_POSITION_Z - DAUGHTERBOARD_CLEARANCE]){
+                
+                // underside/supports
+                linear_extrude(DAUGHTERBOARD_CLEARANCE)
+                    difference(){
+                        offset(DAUGHTERBOARD_TOLERANCE)
+                            polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
+
+                        translate([-DAUGHTERBOARD_BOLT_OFFSET, 0])
+                            circle(d = DAUGHTERBOARD_BOLT_MOUNT_DIAMETER);
+        
+                        translate([DAUGHTERBOARD_BOLT_OFFSET, 0])
+                            circle(d = DAUGHTERBOARD_BOLT_MOUNT_DIAMETER);
+                    }
+                
+                translate([0,0,DAUGHTERBOARD_CLEARANCE]) {
+                    linear_extrude(100)
+                        offset(DAUGHTERBOARD_TOLERANCE)
+                            polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
+                    
+                }
+                
+                // USB
+                translate([80, 55.5, USB_CONNECTOR_SIZE.z * 0.5 + DAUGHTERBOARD_THICKNESS])
+                    rotate([-90,0,0]){
+                        linear_extrude(100)
+                            squircle([USB_CONNECTOR_SIZE.x + USB_INNER_CUTOUT_CLEARANCE, USB_CONNECTOR_SIZE.z + USB_INNER_CUTOUT_CLEARANCE], 1, true);
+
+                        translate([0, 0, 6])
+                            linear_extrude(100)
+                                squircle([USB_CONNECTOR_SIZE.x + USB_OUT_CUTOUT_CLEARANCE, USB_CONNECTOR_SIZE.z + USB_OUT_CUTOUT_CLEARANCE], 2, true);
+                    }
+
+                // TRRS
+                translate([100, 53, TRRS_CONNECTOR_SIZE * 0.5 + DAUGHTERBOARD_THICKNESS])
+                    rotate([-90,0,0]){
+                        linear_extrude(100)
+                            circle(TRRS_CONNECTOR_SIZE * 0.5 + TRRS_INNER_CUTOUT_CLEARANCE, true);
+
+                        translate([0, 0, 6])
+                            linear_extrude(100)
+                                circle(TRRS_CONNECTOR_SIZE * 0.5 + TRRS_OUTER_CUTOUT_CLEARANCE, true);
+                    }
+            }
         }
     }
+    
 }
 
 bottomCase();
 
-*if (DEBUG)
-%topCase();
+if (DEBUG)
+%topCaseLeft();

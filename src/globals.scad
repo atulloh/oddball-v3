@@ -27,31 +27,32 @@ HAND_ROTATION_Z = 15;
 PLATE_BEZEL = 1;
 PLATE_CUTOUT_RADIUS = 0.5;
 PLATE_THICKNESS = 4;
-PLATE_OUTLINE_U = [
-        [0, 0.00],
-        [0, 3.00],
-        [2, 3.00],
-        [2, 3.25],
-        [3, 3.25],
-        [3, 3.37],
-        [4, 3.37],
-        [4, 3.25],
-        [5, 3.25],
-        [5, 3.12],
-        [6, 3.12],
-        [6, -0.025],
-       // [6.425, -0.12],
-        //[6.15, -1.3],
-        [5.19, -1.075],
-        [5.16, -1.2],
-        [4.16, -0.96],
-        [4.45, 0.25],
-        [4, 0.25],
-        [4, 0.37],
-        [3, 0.37],
-        [3, 0.25],
-        [2, 0.25],
-        [2, 0.00]];
+//PLATE_OUTLINE_U = [
+//        [0, 0.00],
+//        [0, 3.00],
+//        [2, 3.00],
+//        [2, 3.25],
+//        [3, 3.25],
+//        [3, 3.37],
+//        [4, 3.37],
+//        [4, 3.25],
+//        [5, 3.25],
+//        [5, 3.12],
+//        [6, 3.12],
+//        [6, -0.025],
+//       // [6.425, -0.12],
+//        //[6.15, -1.3],
+//        [5.19, -1.075],
+//        [5.16, -1.2],
+//        [4.16, -0.96],
+//        [4.45, 0.25],
+//        [4, 0.25],
+//        [4, 0.37],
+//        [3, 0.37],
+//        [3, 0.25],
+//        [2, 0.25],
+//        [2, 0.00]];
+
 PLATE_OUTLINE_U = [
         [0, 0.00],
         [0, 3.00],
@@ -66,8 +67,6 @@ PLATE_OUTLINE_U = [
         [6, 3.12],
         [6, -0.025],
         [5.45, -0.025],
-       // [6.425, -0.12],
-        //[6.15, -1.3],
         [5.19, -1.075],
         [5.16, -1.2],
         [4.16, -0.96],
@@ -79,10 +78,45 @@ PLATE_OUTLINE_U = [
         [2, 0.25],
         [2, 0.00]];
 
+
+
 // top case
 TOP_CASE_BEZEL = 5;
 TOP_CASE_CLEARANCE = 0;
 // TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
+//TOP_CASE_OUTLINE_U = [
+//        [0, 0.00],
+//        [0, 3.00],
+//        [2, 3.25],
+//        [3, 3.37],
+//        [4, 3.37],
+//        [5, 3.25],
+//        [6, 3.12],
+//        [6.425, -0.12],
+//        [6.15, -1.3],
+//        [5.15, -1.2]];
+
+TRACKBALL_DIAMETER = 25;
+TRACKBALL_POSITION_U = [6.3, -1];
+TRACKBALL_CLEARANCE = 1.5;
+
+function circle_tangent_point(point, center, radius, side) =
+    let(v = point - center,
+        distance = norm(v),
+        angle = atan2(v.y, v.x) + side * acos(radius / distance))
+    center + radius * [cos(angle), sin(angle)];
+
+function circle_arc_points(center, radius, start_angle, end_angle, segments = 32) =
+    [for (i = [0 : segments])
+        let(angle = start_angle + (end_angle - start_angle) * i / segments)
+        center + radius * [cos(angle), sin(angle)]];
+
+trackball_clearance_radius_U = (TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE) / UNIT;
+trackball_upper_tangent = circle_tangent_point(
+    [6, 3.12], TRACKBALL_POSITION_U, trackball_clearance_radius_U, -1);
+trackball_lower_tangent = circle_tangent_point(
+    [0, 0], TRACKBALL_POSITION_U, trackball_clearance_radius_U, 1);
+
 TOP_CASE_OUTLINE_U = [
         [0, 0.00],
         [0, 3.00],
@@ -91,9 +125,14 @@ TOP_CASE_OUTLINE_U = [
         [4, 3.37],
         [5, 3.25],
         [6, 3.12],
-        [6.425, -0.12],
-        [6.15, -1.3],
-        [5.15, -1.2]];
+        each circle_arc_points(
+            TRACKBALL_POSITION_U,
+            trackball_clearance_radius_U,
+            atan2(trackball_upper_tangent.y - TRACKBALL_POSITION_U.y,
+                  trackball_upper_tangent.x - TRACKBALL_POSITION_U.x),
+            atan2(trackball_lower_tangent.y - TRACKBALL_POSITION_U.y,
+                  trackball_lower_tangent.x - TRACKBALL_POSITION_U.x))
+    ];
 
 // case bolts
 CASE_BOLT_DIAMETER = 2.4;
@@ -215,11 +254,8 @@ BEARING_ANGLE = 26;
 // trackball
 TRACKBALL_RING_BEZEL = 3;
 TRACKBALL_RING_BOTOM_BEZEL = 5.75;
-TRACKBALL_DIAMETER = 25;
-TRACKBALL_POSITION_U = [6.3, -1];
 TRACKBALL_HEIGHT_ABOVE_PLATE = 17 - 0.5; // measured from trackball centre
 TRACKBALL_RING_HEIGHT_ABOVE_KEYCAP_BOTTOM = 11;
-TRACKBALL_CLEARANCE = 1.5;
 
 // PCB
 PCB_HEIGHT = 1.6;
@@ -259,16 +295,22 @@ SENDOR_LENS_RADIUS = 7.5;
 
 // daughterboard
 DAUGHTERBOARD_THICKNESS = 1.6;
-DAUGHTERBOARD_BOLT_OFFSET = 15;
+DAUGHTERBOARD_BOLT_OFFSET = 6;
 DAUGHTERBOARD_BOLT_MOUNT_DIAMETER = 6;
-DAUGHTERBOARD_CORNER_RADIUS = 3.43;
-DAUGHTERBOARD_CLEARANCE = 0.5;
-DAUGHTERBOARD_BOLTS = [for(i = [
-[ - DAUGHTERBOARD_BOLT_OFFSET, - DAUGHTERBOARD_BOLT_OFFSET],
-[ - DAUGHTERBOARD_BOLT_OFFSET, + DAUGHTERBOARD_BOLT_OFFSET],
-[+ DAUGHTERBOARD_BOLT_OFFSET, + DAUGHTERBOARD_BOLT_OFFSET],
-[ + DAUGHTERBOARD_BOLT_OFFSET, - DAUGHTERBOARD_BOLT_OFFSET],
-]) i];
+DAUGHTERBOARD_TOLERANCE = 0.5;
+DAUGHTERBOARD_CLEARANCE = 1;
+DAUGHTERBOARD_POSITION_Z = 8;
+DAUGHTERBOARD_OUTLINE_U = [
+    [3.75,2.2],
+    [5.5,2.2],
+    [5.5,2.95],
+    [4.15,3.15],
+    [3.75,3.15]];
+
+// TRRS
+TRRS_CONNECTOR_SIZE = 3.5;
+TRRS_INNER_CUTOUT_CLEARANCE = 1;
+TRRS_OUTER_CUTOUT_CLEARANCE = 4;
 
 // M2 inserts
 M2_HOLE_DIAMETER = METHOD == THREE_D ? 3.2 : 2;

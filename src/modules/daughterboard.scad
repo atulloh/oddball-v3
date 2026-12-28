@@ -5,7 +5,7 @@ use <./daughterboard-outline.scad>;
 module daughterboard(){
 
     // USB connector
-    translate([-USB_CONNECTOR_SIZE.x * 0.5, diffuser_outer_radius + USB_OFFSET_Y - DAUGHTERBOARD_CLEARANCE, DAUGHTERBOARD_THICKNESS]){
+    translate([-USB_CONNECTOR_SIZE.x * 0.5, DAUGHTERBOARD_SIZE.y + USB_OFFSET_Y - DAUGHTERBOARD_CLEARANCE, DAUGHTERBOARD_THICKNESS]){
         linear_extrude(USB_CONNECTOR_SIZE.z){
             square([USB_CONNECTOR_SIZE.x, USB_CONNECTOR_SIZE.y]);
 
