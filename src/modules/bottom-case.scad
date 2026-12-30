@@ -72,8 +72,8 @@ module bottomCase(){
             rotate([0, -HAND_ROTATION_Z, 0]) {
 
                 translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
-                    linear_extrude(1)
-                        offset(-TOLERENCE) {
+                    linear_extrude(BOTTOM_CASE_INTERLOCk)
+                        offset(delta = -TOLERENCE) {
                             polygon(TOP_CASE_OUTLINE_U * UNIT);
                         }
                 }
@@ -82,25 +82,18 @@ module bottomCase(){
 
         translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
             // Daughterboard
-            translate([0,0,DAUGHTERBOARD_POSITION_Z - DAUGHTERBOARD_CLEARANCE]){
-                
-                // underside/supports
-                linear_extrude(DAUGHTERBOARD_CLEARANCE)
-                    difference(){
-                        offset(DAUGHTERBOARD_TOLERANCE)
-                            polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
-
-                        for(bolt = DAUGHTERBOARD_BOLTS_U) {
-                            translate(bolt * UNIT)
-                                circle(d = DAUGHTERBOARD_BOLT_MOUNT_DIAMETER);
-                        }
-                    }
+            translate([0,0,DAUGHTERBOARD_POSITION_Z]){
                 
                 translate([0,0,DAUGHTERBOARD_CLEARANCE]) {
                     linear_extrude(100)
-                        offset(DAUGHTERBOARD_TOLERANCE)
+                        offset(delta = DAUGHTERBOARD_TOLERANCE)
                             polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
-                    
+
+                    translate([0,0, DAUGHTERBOARD_THICKNESS - DAUGHTERBOARD_BOLT_LENGTH - 1])
+                        for(bolt = DAUGHTERBOARD_BOLTS_U){
+                            translate(bolt * UNIT)
+                                cylinder(d = M2_HOLE_DIAMETER, h = DAUGHTERBOARD_BOLT_LENGTH + 1);
+                        }
                 }
                 
                 // USB

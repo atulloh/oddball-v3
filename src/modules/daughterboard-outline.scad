@@ -3,7 +3,7 @@ use<../modules/shapes.scad>;
 
 module daughterboardOutline(){
     difference(){
-        offset(DAUGHTERBOARD_TOLERANCE)
+        offset(delta = DAUGHTERBOARD_TOLERANCE)
             polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
 
         for(bolt = DAUGHTERBOARD_BOLTS_U) {

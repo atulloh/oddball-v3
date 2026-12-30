@@ -153,9 +153,12 @@ module topCaseRight(keys = []) {
 
                     // case bolt supports
                     for (bolt = CASE_BOLTS) {
-                        translate(bolt[0] * UNIT) {
+                        translate([
+                            bolt[0].x * UNIT,
+                            bolt[0].y * UNIT,
+                            BOTTOM_CASE_INTERLOCk]) {
                             rotate([0, 0, bolt[1]]) {
-                                linear_extrude(plate_offset) {
+                                linear_extrude(plate_offset - BOTTOM_CASE_INTERLOCk) {
                                     // leg
                                     translate([0, bolt[2] * 0.5])
                                         square([CASE_BOLT_SUPPOT_DIAMETER, bolt[2]], center = true);
