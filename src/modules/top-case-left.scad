@@ -100,7 +100,7 @@ module topCaseLeft() {
                     // case bolt supports
                     union() {
                         for (bolt = CASE_BOLTS) {
-                            translate(bolt[0])
+                            translate(bolt[0] * UNIT)
                                 linear_extrude(plate_offset)
                                     circle(d = CASE_BOLT_SUPPOT_DIAMETER);
                         }
@@ -115,7 +115,7 @@ module topCaseLeft() {
                         linear_extrude(PCB_BOLT_LENGTH - DAUGHTERBOARD_THICKNESS + 1 + TOLERENCE)
                             circle(d = M2_HOLE_DIAMETER);
 
-                for (bolt = CASE_BOLTS)
+                for (bolt = CASE_BOLTS * UNIT)
                 translate(bolt[0])
                     translate([0, 0, -0.005])
                         cylinder(d = M2_HOLE_DIAMETER, h = CASE_BOLT_THREAD_DEPTH);

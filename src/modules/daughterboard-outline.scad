@@ -3,17 +3,14 @@ use<../modules/shapes.scad>;
 
 module daughterboardOutline(){
     difference(){
-        
-        // daughterboard PCB
-        squircle(DAUGHTERBOARD_SIZE, 4, true);
+        offset(DAUGHTERBOARD_TOLERANCE)
+            polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
 
-        // bolt cutouts
-        translate([-DAUGHTERBOARD_BOLT_OFFSET, 0])
-            circle(d = CASE_BOLT_DIAMETER);
-        
-        translate([DAUGHTERBOARD_BOLT_OFFSET, 0])
-            circle(d = CASE_BOLT_DIAMETER);
-    }
+        for(bolt = DAUGHTERBOARD_BOLTS_U) {
+            translate(bolt * UNIT)
+                circle(d = DAUGHTERBOARD_BOLT_MOUNT_DIAMETER);
+        }
+    }   
 }
 
 daughterboardOutline();

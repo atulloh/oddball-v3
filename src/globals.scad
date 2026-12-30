@@ -138,63 +138,34 @@ TOP_CASE_OUTLINE_U = [
 CASE_BOLT_DIAMETER = 2.4;
 CASE_BOLT_HEAD_DIAMETER = 4;
 CASE_BOLT_HEAD_HEIGHT = 1.5;
-CASE_BOLT_X_OFFSET = 0;//-1.5;
-CASE_BOLT_FRONT_Y_OFFSET = 0;// PLATE_BEZEL + UNIT;
-CASE_BOLT_REAR_Y_OFFSET = 0;// PLATE_BEZEL;
-CASE_BOLT_LONG_LENGTH = 16;
-CASE_BOLT_SHORT_LENGTH = 6.5;
 CASE_BOLT_THREAD_DEPTH = 3.5;
 CASE_BOLT_SUPPOT_DIAMETER = 5;
+PCB_BOLT_SUPPOT_DIAMETER = 5;
 
 // this is just a data object stored as an array    
 function caseBolt(
 position = [0, 0],
-length = 0) = [
+rotation = 0,
+offset = 0) = [
     position,
-    length];
+    rotation,
+    offset];
 
 CASE_BOLTS = [
-    caseBolt(
-                [1, 0] * UNIT + [0, 0],
-    CASE_BOLT_SHORT_LENGTH),
-    caseBolt(
-                [1, 3] * UNIT + [0,0],
-    CASE_BOLT_LONG_LENGTH),
-    caseBolt(
-                [5, -1] * UNIT + [0,0],
-    CASE_BOLT_SHORT_LENGTH),
-    caseBolt(
-                [5, 3] * UNIT + [-CASE_BOLT_X_OFFSET, CASE_BOLT_REAR_Y_OFFSET],
-    CASE_BOLT_LONG_LENGTH)];
+    caseBolt([0.9, -0.3], -14, 7.25),
+    caseBolt([0.97, 3.125], 187, 3.75),
+    caseBolt([5, -1.45], -14, 7),
+    caseBolt([5.07, 3.25], 173, 3.25)];
 
 PCB_BOLT_SUPPORT_CLEARANCE = 2.5;
 PCB_BACK_OFFSET = 4.37 + (TOP_CASE_BEZEL - 1) / UNIT + (1 - MX_CUTOUT_WIDTH / UNIT) * 0.5;
 PCB_INNER_WIDTH_OFFSET = 3 / UNIT;
-PCB_OUTLINE = [
-        [0, 0],
-    // bump
-        [0, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-        [PCB_BOLT_SUPPORT_CLEARANCE / UNIT, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / UNIT],
-        [0, (CASE_BOLTS[0][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-    // bump
-        [0, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-        [PCB_BOLT_SUPPORT_CLEARANCE / UNIT, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / UNIT],
-        [0, (CASE_BOLTS[1][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-        [0, PCB_BACK_OFFSET],
-        [1 + PCB_INNER_WIDTH_OFFSET, PCB_BACK_OFFSET],
-        [1 + PCB_INNER_WIDTH_OFFSET, 1],
-        [5 - PCB_INNER_WIDTH_OFFSET, 1],
-        [5 - PCB_INNER_WIDTH_OFFSET, PCB_BACK_OFFSET],
-        [7, PCB_BACK_OFFSET],
-    // bump
-        [7, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-        [7 - PCB_BOLT_SUPPORT_CLEARANCE / UNIT, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / UNIT],
-        [7, (CASE_BOLTS[3][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-    // bump
-        [7, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL - PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-        [7 - PCB_BOLT_SUPPORT_CLEARANCE / UNIT, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL) / UNIT],
-        [7, (CASE_BOLTS[2][0].y - TOP_CASE_BEZEL - PLATE_BEZEL + PCB_BOLT_SUPPORT_CLEARANCE) / UNIT],
-        [7, 0]];
+
+PCB_BOLTS = [
+    [1.9,-0.2],
+    [1.9,3.05],
+    [5.6,-0.75],
+    [6.0,2.12]];
 
 // keys
 
@@ -263,13 +234,7 @@ PCB_UNDERSIDE_CLEARANCE = 3;
 TOP_OF_PLATE_TO_PCB_DISTANCE = 5;
 
 // PCB bolts
-PCB_BOLTS_U = [
-// [0.5, 3.25],
-// [1, 1],
-// [6, 1],
-// [6, 3]
-];
-PCB_BOLT_LENGTH = 6;
+PCB_BOLT_LENGTH = 4;
 
 // rotary encoder
 ROTARY_POSITION_U = [0,3.5];
@@ -295,21 +260,26 @@ SENDOR_LENS_RADIUS = 7.5;
 
 // daughterboard
 DAUGHTERBOARD_THICKNESS = 1.6;
-DAUGHTERBOARD_BOLT_OFFSET = 6;
 DAUGHTERBOARD_BOLT_MOUNT_DIAMETER = 6;
 DAUGHTERBOARD_TOLERANCE = 0.5;
 DAUGHTERBOARD_CLEARANCE = 1;
 DAUGHTERBOARD_POSITION_Z = 8;
 DAUGHTERBOARD_OUTLINE_U = [
-    [3.75,2.2],
-    [5.5,2.2],
-    [5.5,2.95],
-    [4.15,3.15],
-    [3.75,3.15]];
+        [3.75,2.2],
+        [5.5,2.2],
+        [5.5,2.95],
+        [4.15,3.15],
+        [3.75,3.15]];
+
+DAUGHTERBOARD_BOLTS_U = [
+        [4,2.6],
+        [4.9,2.6]];
 
 // TRRS
-TRRS_CONNECTOR_SIZE = 3.5;
-TRRS_INNER_CUTOUT_CLEARANCE = 1;
+// https://jlcpcb.com/partdetail/Korean_HropartsElec-PJ_320DB5A/C707225
+TRRS_POSITION = [100,53];
+TRRS_CONNECTOR_SIZE = 3.6;
+TRRS_INNER_CUTOUT_CLEARANCE = 0.5;
 TRRS_OUTER_CUTOUT_CLEARANCE = 4;
 
 // M2 inserts
@@ -323,6 +293,7 @@ DIFFUESR_TOP_OFFSET = 1;
 
 // USB cutout
 
+USB_POSITION = [80, 55.5];
 USB_CONNECTOR_SIZE = [9, 2.7, 2.37];
 USB_INNER_CUTOUT_CLEARANCE = 1;
 USB_OUT_CUTOUT_CLEARANCE = 6;

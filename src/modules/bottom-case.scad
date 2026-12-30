@@ -90,11 +90,10 @@ module bottomCase(){
                         offset(DAUGHTERBOARD_TOLERANCE)
                             polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
 
-                        translate([-DAUGHTERBOARD_BOLT_OFFSET, 0])
-                            circle(d = DAUGHTERBOARD_BOLT_MOUNT_DIAMETER);
-        
-                        translate([DAUGHTERBOARD_BOLT_OFFSET, 0])
-                            circle(d = DAUGHTERBOARD_BOLT_MOUNT_DIAMETER);
+                        for(bolt = DAUGHTERBOARD_BOLTS_U) {
+                            translate(bolt * UNIT)
+                                circle(d = DAUGHTERBOARD_BOLT_MOUNT_DIAMETER);
+                        }
                     }
                 
                 translate([0,0,DAUGHTERBOARD_CLEARANCE]) {
@@ -105,7 +104,7 @@ module bottomCase(){
                 }
                 
                 // USB
-                translate([80, 55.5, USB_CONNECTOR_SIZE.z * 0.5 + DAUGHTERBOARD_THICKNESS])
+                translate([USB_POSITION.x, USB_POSITION.y, USB_CONNECTOR_SIZE.z * 0.5 + DAUGHTERBOARD_THICKNESS])
                     rotate([-90,0,0]){
                         linear_extrude(100)
                             squircle([USB_CONNECTOR_SIZE.x + USB_INNER_CUTOUT_CLEARANCE, USB_CONNECTOR_SIZE.z + USB_INNER_CUTOUT_CLEARANCE], 1, true);
@@ -116,7 +115,7 @@ module bottomCase(){
                     }
 
                 // TRRS
-                translate([100, 53, TRRS_CONNECTOR_SIZE * 0.5 + DAUGHTERBOARD_THICKNESS])
+                translate([TRRS_POSITION.x, TRRS_POSITION.y, TRRS_CONNECTOR_SIZE * 0.5 + DAUGHTERBOARD_THICKNESS])
                     rotate([-90,0,0]){
                         linear_extrude(100)
                             circle(TRRS_CONNECTOR_SIZE * 0.5 + TRRS_INNER_CUTOUT_CLEARANCE, true);
@@ -128,7 +127,6 @@ module bottomCase(){
             }
         }
     }
-    
 }
 
 bottomCase();

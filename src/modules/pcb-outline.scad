@@ -7,7 +7,7 @@ module pcbOutline(){
 
     module rawOutline(){
         offset(delta = -(UNIT - MX_CUTOUT_WIDTH) * 0.5 + 1.5)
-            polygon([for(position = PLATE_OUTLINE_U) position] * UNIT);
+            polygon([for(position = TOP_CASE_OUTLINE_U) position] * UNIT);
     }
 
     difference(){

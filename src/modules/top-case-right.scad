@@ -141,34 +141,59 @@ module topCaseRight(keys = []) {
                         }    
                     }
 
-                    // pcb bolt support
-                    translate([0, 0, plate_offset - pcb_support_height])
-                        translate([0.5, 3.25] * UNIT)
-                            linear_extrude(pcb_support_height)
-                                circle(d = CASE_BOLT_SUPPOT_DIAMETER);
+                    // PCB bolt supports
+                    for (bolt = PCB_BOLTS) {
+                        translate([
+                                bolt.x * UNIT,
+                                bolt.y * UNIT,
+                                plate_offset - pcb_support_height])
+                            linear_extrude(pcb_support_height) 
+                                circle(d = PCB_BOLT_SUPPOT_DIAMETER);
+                    }
 
                     // case bolt supports
-                    union() {
-                        for (bolt = CASE_BOLTS) {
-                            translate(bolt[0])
-                                linear_extrude(plate_offset)
-                                    circle(d = CASE_BOLT_SUPPOT_DIAMETER);
+                    for (bolt = CASE_BOLTS) {
+                        translate(bolt[0] * UNIT) {
+                            rotate([0, 0, bolt[1]]) {
+                                linear_extrude(plate_offset) {
+                                    // leg
+                                    translate([0, bolt[2] * 0.5])
+                                        square([CASE_BOLT_SUPPOT_DIAMETER, bolt[2]], center = true);
+                                    // tip
+                                    translate([0, bolt[2], 0])
+                                        circle(d = CASE_BOLT_SUPPOT_DIAMETER);
+                                }
+                            }
                         }
                     }
                 }
             }
-
-            // pcb bolt
-            translate([0, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
-                translate([0, 0, plate_offset - pcb_support_height - TOLERENCE])
-                    translate([0.5, 3.25] * UNIT)
-                        linear_extrude(PCB_BOLT_LENGTH - DAUGHTERBOARD_THICKNESS + 1 + TOLERENCE)
+            
+            translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
+                
+                // PCB bolt holes
+                for (bolt = PCB_BOLTS) {
+                    translate([
+                            bolt.x * UNIT,
+                            bolt.y * UNIT,
+                            plate_offset - pcb_support_height])
+                        linear_extrude(PCB_BOLT_LENGTH + 1 - PCB_HEIGHT)
                             circle(d = M2_HOLE_DIAMETER);
-
-                for (bolt = CASE_BOLTS)
-                translate(bolt[0])
-                    translate([0, 0, -0.005])
-                        cylinder(d = M2_HOLE_DIAMETER, h = CASE_BOLT_THREAD_DEPTH);
+                }
+            
+                // case bolt holes 
+                for (bolt = CASE_BOLTS) {
+                    translate(bolt[0] * UNIT)
+                        rotate([0, 0, bolt[1]])
+                            translate([0, bolt[2], 0]) {
+                                
+                                linear_extrude(plate_offset + PLATE_THICKNESS)
+                                    circle(d = CASE_BOLT_DIAMETER);
+                                
+                                translate([0,0,plate_offset + PLATE_THICKNESS - CASE_BOLT_HEAD_HEIGHT])
+                                    cylinder(d1 = CASE_BOLT_DIAMETER, d2 = CASE_BOLT_HEAD_DIAMETER, h = CASE_BOLT_HEAD_HEIGHT);
+                            }
+                }
             }
         }
     }
