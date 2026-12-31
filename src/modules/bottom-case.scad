@@ -5,12 +5,13 @@ use<../modules/daughterboard.scad>;
 use<../modules/daughterboard-outline.scad>;
 use<../modules/engraving.scad>;
 
-module bottomCase(){
+module bottomCase(topCaseOutline = TOP_CASE_OUTLINE_L)
+{
 
-    max_outline_u_x = max([for (i = TOP_CASE_OUTLINE_U) i.x]);
-    max_outline_u_y = max([for (i = TOP_CASE_OUTLINE_U) i.y]);
+    max_outline_u_x = max([for (i = topCaseOutline) i.x]);
+    max_outline_u_y = max([for (i = topCaseOutline) i.y]);
 
-    outline_vertex_count = len(TOP_CASE_OUTLINE_U);
+    outline_vertex_count = len(topCaseOutline);
 
     faces = concat(
         [[for (i = [0 : outline_vertex_count - 1]) i]],
@@ -25,7 +26,7 @@ module bottomCase(){
     );
 
     case_space_verts = 
-        [for (p = TOP_CASE_OUTLINE_U) [
+        [for (p = topCaseOutline) [
             p.x * UNIT + TOP_CASE_BEZEL + PLATE_BEZEL,
             p.y * UNIT]];
     
@@ -74,7 +75,7 @@ module bottomCase(){
                 translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
                     linear_extrude(BOTTOM_CASE_INTERLOCk)
                         offset(delta = -TOLERENCE) {
-                            polygon(TOP_CASE_OUTLINE_U * UNIT);
+                            polygon(topCaseOutline * UNIT);
                         }
                 }
             }

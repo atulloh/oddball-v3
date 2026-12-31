@@ -1,5 +1,8 @@
-
 include<../globals.scad>;
-use<../modules/top-case-left.scad>;
+use<../modules/top-case.scad>;
 
-topCaseLeft();
+topCase(
+    keys = KEYS_L,
+    plateOutline = PLATE_OUTLINE_L,
+    topCaseOutline = TOP_CASE_OUTLINE_L,
+    hasTrackball = false);

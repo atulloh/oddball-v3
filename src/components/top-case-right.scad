@@ -1,5 +1,9 @@
-
 include<../globals.scad>;
-use<../modules/top-case-right.scad>;
+use<../modules/top-case.scad>;
 
-topCaseRight();
+mirror([1,0,0])
+    topCase(
+        keys = KEYS_BASE,
+        plateOutline = PLATE_OUTLINE_R,
+        topCaseOutline = TOP_CASE_OUTLINE_R,
+        hasTrackball = true);

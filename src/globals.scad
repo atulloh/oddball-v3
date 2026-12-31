@@ -2,7 +2,7 @@
 // angles are in degrees
 
 // drawing options
-DEBUG = true;
+DEBUG = false;
 DRAW_HIGH_RES = true;
 HIGH_RES = 70;
 LOW_RES = 10;
@@ -27,33 +27,18 @@ HAND_ROTATION_Z = 9;
 PLATE_BEZEL = 1;
 PLATE_CUTOUT_RADIUS = 0.5;
 PLATE_THICKNESS = 4;
-//PLATE_OUTLINE_U = [
-//        [0, 0.00],
-//        [0, 3.00],
-//        [2, 3.00],
-//        [2, 3.25],
-//        [3, 3.25],
-//        [3, 3.37],
-//        [4, 3.37],
-//        [4, 3.25],
-//        [5, 3.25],
-//        [5, 3.12],
-//        [6, 3.12],
-//        [6, -0.025],
-//       // [6.425, -0.12],
-//        //[6.15, -1.3],
-//        [5.19, -1.075],
-//        [5.16, -1.2],
-//        [4.16, -0.96],
-//        [4.45, 0.25],
-//        [4, 0.25],
-//        [4, 0.37],
-//        [3, 0.37],
-//        [3, 0.25],
-//        [2, 0.25],
-//        [2, 0.00]];
 
-PLATE_OUTLINE_U = [
+PLATE_OUTLINE_BASE = [
+        [5.19, -1.075],
+        [5.16, -1.2],
+        [4.16, -0.96],
+        [4.45, 0.25],
+        [4, 0.25],
+        [4, 0.37],
+        [3, 0.37],
+        [3, 0.25],
+        [2, 0.25],
+        [2, 0.00],
         [0, 0.00],
         [0, 3.00],
         [2, 3.00],
@@ -65,36 +50,25 @@ PLATE_OUTLINE_U = [
         [5, 3.25],
         [5, 3.12],
         [6, 3.12],
-        [6, -0.025],
-        [5.45, -0.025],
-        [5.19, -1.075],
-        [5.16, -1.2],
-        [4.16, -0.96],
-        [4.45, 0.25],
-        [4, 0.25],
-        [4, 0.37],
-        [3, 0.37],
-        [3, 0.25],
-        [2, 0.25],
-        [2, 0.00]];
+        [6, -0.025]
+    ];
 
+PLATE_OUTLINE_L = 
+    concat(
+        PLATE_OUTLINE_BASE,
+        [   [6.425, -0.12],
+            [6.15, -1.3]
+        ]);
 
+PLATE_OUTLINE_R = 
+    concat(
+        PLATE_OUTLINE_BASE,
+        [[5.45, -0.025]]);
 
 // top case
 TOP_CASE_BEZEL = 5;
 TOP_CASE_CLEARANCE = 0;
 // TODO: better name; this is the extra height added to the case top after all other heights (e.g. pcb clearance, plate thickness, etc) have been taken into account
-//TOP_CASE_OUTLINE_U = [
-//        [0, 0.00],
-//        [0, 3.00],
-//        [2, 3.25],
-//        [3, 3.37],
-//        [4, 3.37],
-//        [5, 3.25],
-//        [6, 3.12],
-//        [6.425, -0.12],
-//        [6.15, -1.3],
-//        [5.15, -1.2]];
 BOTTOM_CASE_INTERLOCk = 1;
 
 TRACKBALL_DIAMETER = 25;
@@ -118,22 +92,44 @@ trackball_upper_tangent = circle_tangent_point(
 trackball_lower_tangent = circle_tangent_point(
     [0, 0], TRACKBALL_POSITION_U, trackball_clearance_radius_U, 1);
 
-TOP_CASE_OUTLINE_U = [
+TOP_CASE_OUTLINE_BASE = [
         [0, 0.00],
         [0, 3.00],
         [2, 3.25],
         [3, 3.37],
         [4, 3.37],
         [5, 3.25],
-        [6, 3.12],
-        each circle_arc_points(
-            TRACKBALL_POSITION_U,
-            trackball_clearance_radius_U,
-            atan2(trackball_upper_tangent.y - TRACKBALL_POSITION_U.y,
-                  trackball_upper_tangent.x - TRACKBALL_POSITION_U.x),
-            atan2(trackball_lower_tangent.y - TRACKBALL_POSITION_U.y,
-                  trackball_lower_tangent.x - TRACKBALL_POSITION_U.x))
-    ];
+        [6, 3.12]];
+
+TOP_CASE_OUTLINE_L =
+    concat(
+    TOP_CASE_OUTLINE_BASE,
+    [
+        [6.425, -0.12],
+        [6.15, -1.3],
+        [5.15, -1.2]
+    ]);
+//        [0, 0.00],
+//        [0, 3.00],
+//        [2, 3.25],
+//        [3, 3.37],
+//        [4, 3.37],
+//        [5, 3.25],
+//        [6, 3.12],
+//        [6.425, -0.12],
+//        [6.15, -1.3],
+//        [5.15, -1.2]];
+
+TOP_CASE_OUTLINE_R = 
+    concat(
+    TOP_CASE_OUTLINE_BASE,
+    [each circle_arc_points(
+    TRACKBALL_POSITION_U,
+    trackball_clearance_radius_U,
+    atan2(trackball_upper_tangent.y - TRACKBALL_POSITION_U.y,
+    trackball_upper_tangent.x - TRACKBALL_POSITION_U.x),
+    atan2(trackball_lower_tangent.y - TRACKBALL_POSITION_U.y,
+    trackball_lower_tangent.x - TRACKBALL_POSITION_U.x))]);
 
 // case bolts
 CASE_BOLT_DIAMETER = 2.4;
@@ -183,8 +179,7 @@ stabliserRotation = 0) = [
     stablisers,
     stabliserRotation];
 
-
-KEYS = [
+KEYS_BASE = [
     key(position = [0, 0]),
     key(position = [0, 1]),
     key(position = [0, 2]),
@@ -204,7 +199,10 @@ KEYS = [
     key(position = [5, 1.12]),
     key(position = [5, 2.12]),
     key(position = [4.3, -0.96], size = [1, 1.25], rotation = -13)];
-  //  key(position = [5.3, -1.08], size = [1, 1.25], rotation = -13)];
+
+KEYS_L = concat(
+    KEYS_BASE,
+    [key(position = [5.3, -1.08], size = [1, 1.25], rotation = -13)]);
 
 STAB_SPACINGS = [
         [2, 23.88],
