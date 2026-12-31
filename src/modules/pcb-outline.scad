@@ -1,13 +1,16 @@
 include <../globals.scad>;
 
-module pcbOutline(){
+module pcbOutline(
+    keys = KEYS_L,
+    topCaseOutline = TOP_CASE_OUTLINE_L,
+    hasTrackball = false){
 
     pcbRadius = 2;
     big = 10;
 
     module rawOutline(){
         offset(delta = -(UNIT - MX_CUTOUT_WIDTH) * 0.5 + 1.5)
-            polygon([for(position = TOP_CASE_OUTLINE_U) position] * UNIT);
+            polygon([for(position = topCaseOutline) position] * UNIT);
     }
 
     difference(){
@@ -30,16 +33,21 @@ module pcbOutline(){
             circle(r = pcbRadius);
         }
 
-        for(key = KEYS){
+        for(key = keys){
             position = key[1];
             translate((position + [0.5,0.5]) * UNIT)
                 circle(r = 0.5);
         }
 
         // PCB bolt
-        // TODO
-        *translate([0.5,3.25] * UNIT)
-            circle(r = 0.5);
+        for(bolt = PCB_BOLTS)
+            translate(bolt * UNIT)
+                circle(r = 0.5);
+        
+        if(hasTrackball){
+            translate(TRACKBALL_POSITION_U * UNIT)
+                circle(r = 0.5);
+        }
     }
 }
 

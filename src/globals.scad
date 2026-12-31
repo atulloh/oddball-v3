@@ -161,8 +161,8 @@ PCB_INNER_WIDTH_OFFSET = 3 / UNIT;
 PCB_BOLTS = [
     [1.9,-0.2],
     [1.9,3.05],
-    [5.6,-0.75],
-    [6.0,2.12]];
+    [5.4,-0],
+    [5.92,2.12]];
 
 // keys
 
@@ -326,8 +326,5 @@ sqrt(
 trackball_to_ring * trackball_to_ring)
 + TRACKBALL_RING_BEZEL
 + TRACKBALL_CLEARANCE;
-
-diffuser_inner_radius = trackball_ring_radius + TRACKBALL_RING_BOTOM_BEZEL - TRACKBALL_RING_BEZEL;
-diffuser_outer_radius = diffuser_inner_radius + DIFFUSER_WIDTH;
 
 pcb_support_height = TOP_OF_PLATE_TO_PCB_DISTANCE - PLATE_THICKNESS;

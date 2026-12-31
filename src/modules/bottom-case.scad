@@ -1,13 +1,11 @@
 include<../globals.scad>;
 use<../modules/shapes.scad>;
-use<../modules/top-case-left.scad>;
 use<../modules/daughterboard.scad>;
 use<../modules/daughterboard-outline.scad>;
 use<../modules/engraving.scad>;
 
 module bottomCase(topCaseOutline = TOP_CASE_OUTLINE_L)
 {
-
     max_outline_u_x = max([for (i = topCaseOutline) i.x]);
     max_outline_u_y = max([for (i = topCaseOutline) i.y]);
 
@@ -85,17 +83,15 @@ module bottomCase(topCaseOutline = TOP_CASE_OUTLINE_L)
             // Daughterboard
             translate([0,0,DAUGHTERBOARD_POSITION_Z]){
                 
-                translate([0,0,DAUGHTERBOARD_CLEARANCE]) {
-                    linear_extrude(100)
-                        offset(delta = DAUGHTERBOARD_TOLERANCE)
-                            polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
+                linear_extrude(100)
+                    offset(delta = DAUGHTERBOARD_TOLERANCE)
+                        polygon(DAUGHTERBOARD_OUTLINE_U * UNIT);
 
-                    translate([0,0, DAUGHTERBOARD_THICKNESS - DAUGHTERBOARD_BOLT_LENGTH - 1])
-                        for(bolt = DAUGHTERBOARD_BOLTS_U){
-                            translate(bolt * UNIT)
-                                cylinder(d = M2_HOLE_DIAMETER, h = DAUGHTERBOARD_BOLT_LENGTH + 1);
-                        }
-                }
+                translate([0,0, DAUGHTERBOARD_THICKNESS - DAUGHTERBOARD_BOLT_LENGTH - 1])
+                    for(bolt = DAUGHTERBOARD_BOLTS_U){
+                        translate(bolt * UNIT)
+                            cylinder(d = M2_HOLE_DIAMETER, h = DAUGHTERBOARD_BOLT_LENGTH + 1);
+                    }
                 
                 // USB
                 translate([USB_POSITION.x, USB_POSITION.y, USB_CONNECTOR_SIZE.z * 0.5 + DAUGHTERBOARD_THICKNESS])
@@ -124,6 +120,3 @@ module bottomCase(topCaseOutline = TOP_CASE_OUTLINE_L)
 }
 
 bottomCase();
-
-if (DEBUG)
-%topCaseLeft();
