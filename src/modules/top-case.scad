@@ -67,7 +67,7 @@ module topCase(
                         }
 
                         if (hasTrackball) {
-                            %translate([
+                            *%translate([
                                     TRACKBALL_POSITION_U.x * UNIT,
                                     TRACKBALL_POSITION_U.y * UNIT,
                                             PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5 + 5
@@ -103,10 +103,8 @@ module topCase(
                 difference() {
 
                     // below plate cutout
-                    tiny = 0.005;
-                    translate([0, 0, -tiny])
-                        linear_extrude(plate_offset + tiny * 2)
-                            polygon(topCaseOutline * UNIT);
+                    linear_extrude(plate_offset)
+                        polygon(topCaseOutline * UNIT);
                     
                     // PCB bolt supports
                     for (bolt = PCB_BOLTS) {
@@ -139,14 +137,55 @@ module topCase(
                 }
 
                 if(hasTrackball) {
-                    translate([
-                            TRACKBALL_POSITION_U.x * UNIT,
-                            TRACKBALL_POSITION_U.y * UNIT,
-                        0]) {
+                    translate(TRACKBALL_POSITION_U * UNIT) {
+                        
                         // TOOD: switch to pmw + offset
                         translate([0, 0, PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5
-                            + TRACKBALL_CLEARANCE + 5])
+                            + TRACKBALL_CLEARANCE + 5]) {
+                            
                             sphere(d = TRACKBALL_DIAMETER + TRACKBALL_CLEARANCE * 2);
+
+                            // bearing cutouts
+                            for (i = [0:2]) {
+
+                                angle = 120 * i - 30;
+
+                                rotate([0, 0, angle]) {
+                                    
+                                    // ball
+                                    rotate([0, -90 + BEARING_ANGLE, 0])
+                                        translate([0, 0, -(TRACKBALL_DIAMETER + BEARING_DIAMETER) * 0.5]) {
+
+                                            if (DEBUG)
+                                                %sphere(d = BEARING_DIAMETER);
+
+                                            translate([0, 0, -BEARING_DIAMETER * 0.5])
+                                                cylinder(
+                                                d = BEARING_DIAMETER + TOLERENCE * 2,
+                                                h = BEARING_DIAMETER);
+                                        }
+                                    
+                                    // bolt
+                                    rotate([0,-90 + BEARING_ANGLE + 16])
+                                        // minus a little extra to ensure it can be tight against the bearing
+                                        translate([0,0,-TRACKBALL_DIAMETER * 0.5 - 0.5]){
+
+                                            translate([0,0, -(BEARING_BOLT_LENGTH + TOLERENCE * 2)])
+                                                cylinder(
+                                                d = M2_HOLE_DIAMETER,
+                                                h = BEARING_BOLT_LENGTH + TOLERENCE * 2
+                                                );
+
+                                            translate([0, 0, -(BEARING_BOLT_TOP_HEIGHT + TOLERENCE * 2) ])
+                                                cylinder(
+                                                d1 = M2_HOLE_DIAMETER,
+                                                d2 = BEARING_BOLT_TOP_DIAMETER,
+                                                h = BEARING_BOLT_TOP_HEIGHT + TOLERENCE * 2
+                                                );
+                                        }
+                                }
+                            }
+                        }
 
                         translate([0, 0, SENSOR_COVER_HIEGHT])
                             // laser channel

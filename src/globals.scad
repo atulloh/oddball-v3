@@ -136,7 +136,7 @@ CASE_BOLT_DIAMETER = 2.4;
 CASE_BOLT_HEAD_DIAMETER = 4;
 CASE_BOLT_HEAD_HEIGHT = 1.5;
 CASE_BOLT_THREAD_DEPTH = 3.5;
-CASE_BOLT_SUPPOT_DIAMETER = 5;
+CASE_BOLT_SUPPOT_DIAMETER = 4.5;
 PCB_BOLT_SUPPOT_DIAMETER = 5;
 
 // this is just a data object stored as an array    
@@ -152,7 +152,7 @@ CASE_BOLTS = [
     caseBolt([0.9, -0.3], -14, 7.25),
     caseBolt([0.97, 3.125], 187, 3.75),
     caseBolt([5, -1.45], -14, 7),
-    caseBolt([5.07, 3.25], 173, 3.25)];
+    caseBolt([5.065, 3.25], 173, 3.6)];
 
 PCB_BOLT_SUPPORT_CLEARANCE = 2.5;
 PCB_BACK_OFFSET = 4.37 + (TOP_CASE_BEZEL - 1) / UNIT + (1 - MX_CUTOUT_WIDTH / UNIT) * 0.5;
