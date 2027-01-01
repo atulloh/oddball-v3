@@ -7,20 +7,20 @@ use<../modules/plate-extension.scad>;
 translate([0,0, PLATE_THICKNESS - 1.5])
     linear_extrude(1.5)
         plate(
-            outline = PLATE_OUTLINE_U * UNIT,
-            keys = KEYS,
+            outline = PLATE_OUTLINE_L * UNIT,
+            keys = KEYS_L,
             bezel = PLATE_BEZEL,
             $fn = 100);
 
 linear_extrude(PLATE_THICKNESS - 1.5)
     plateExtension(
-        outline = PLATE_OUTLINE_U * UNIT,
-        keys = KEYS,
+        outline = PLATE_OUTLINE_L * UNIT,
+        keys = KEYS_L,
         bezel = PLATE_BEZEL,
         $fn = 100);
         
 if(DEBUG)
-    %for(key = KEYS){
+    %for(key = KEYS_L){
         size = key[0];
         position = key[1];
         rotation = key[2];

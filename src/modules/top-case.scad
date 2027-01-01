@@ -23,93 +23,29 @@ module topCase(
 
                     // we are now working in the plate plane with UNIT 0,0
 
-                    difference() {
-                        union() {
-                            difference() {
-
-                                union() {
-
-                                    // main slab
-                                    linear_extrude(top_case_height)
-                                        offset(delta = TOP_CASE_BEZEL + PLATE_BEZEL) {
-                                            polygon(topCaseOutline * UNIT);
-                                        }
-                                    
-                                    if(hasTrackball){
-                                        translate([TRACKBALL_POSITION_U.x * UNIT,TRACKBALL_POSITION_U.y * UNIT, top_case_height ])
-                                        {
-                                            cylinder(
-                                            h = 5,
-                                            r1 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + TOP_CASE_BEZEL +
-                                                PLATE_BEZEL - 2.7,
-                                            r2 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + 2,
-                                            center = false);
-                                        }
-                                    }
-                                }
-
-                                // plate cutouts
-                                translate([0, 0, plate_offset]) {
-                                    linear_extrude(top_case_height - plate_offset) {
-                                        plate(
-                                        outline = plateOutline * UNIT,
-                                        bezel = PLATE_BEZEL);
-                                    }
-                                }
-
-                                // below plate cutout
-                                tiny = 0.005;
-                                translate([0, 0, -tiny])
-                                    linear_extrude(plate_offset + tiny * 2)
-                                        polygon(topCaseOutline * UNIT);
-                                        
-                                if(hasTrackball) {
-                                    translate([
-                                            TRACKBALL_POSITION_U.x * UNIT,
-                                            TRACKBALL_POSITION_U.y * UNIT,
-                                        0]) {
-                                        // TOOD: switch to pmw + offset
-                                        translate([0, 0, PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5
-                                            + TRACKBALL_CLEARANCE + 5])
-                                            sphere(d = TRACKBALL_DIAMETER + TRACKBALL_CLEARANCE * 2);
-
-                                        translate([0, 0, SENSOR_COVER_HIEGHT])
-                                            // laser channel
-                                            linear_extrude(top_case_height) {
-                                                reduction = 4;
-                                                squircle(
-                                                size = SENSOR_LENS_SIZE - [reduction, reduction],
-                                                radius = 5,
-                                                center = true
-                                                );
-                                            }
-                                    }
-                                }
-                            }
+                    // main slab
+                    linear_extrude(top_case_height)
+                        offset(delta = TOP_CASE_BEZEL + PLATE_BEZEL) {
+                            polygon(topCaseOutline * UNIT);
                         }
-                    }
 
-                    // above plate swich openings
-                    translate([0, 0, plate_offset]) {
-
-                        linear_extrude(PLATE_THICKNESS - 1.5)
-                            plateExtension(
-                            outline = plateOutline * UNIT,
-                            bezel = PLATE_BEZEL,
-                            keys = keys);
-
-                        translate([0, 0, PLATE_THICKNESS - 1.5])
-                            linear_extrude(1.5)
-                                plate(
-                                outline = plateOutline * UNIT,
-                                bezel = PLATE_BEZEL,
-                                keys = keys);
+                    // trackball ring
+                    if (hasTrackball) {
+                        translate([TRACKBALL_POSITION_U.x * UNIT, TRACKBALL_POSITION_U.y * UNIT, top_case_height])
+                            {
+                                cylinder(
+                                h = 5,
+                                r1 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + TOP_CASE_BEZEL +
+                                    PLATE_BEZEL - 2.7,
+                                r2 = TRACKBALL_DIAMETER * 0.5 + TRACKBALL_CLEARANCE + 2,
+                                center = false);
+                            }
                     }
 
                     if (DEBUG) {
 
                         %translate([0, 0,
-                                        + plate_offset
+                                        +plate_offset
                                         + PLATE_THICKNESS
                                     - TOP_OF_PLATE_TO_PCB_DISTANCE
                                 - 1.6])
@@ -129,8 +65,8 @@ module topCase(
                                             keycap(size, $fn = LOW_RES);
                                         }
                         }
-                        
-                        if(hasTrackball) {
+
+                        if (hasTrackball) {
                             %translate([
                                     TRACKBALL_POSITION_U.x * UNIT,
                                     TRACKBALL_POSITION_U.y * UNIT,
@@ -142,22 +78,51 @@ module topCase(
                             }
                         }
                     }
+                }
+            }
+            
+            translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
 
+                // switch openings
+                translate([0, 0, plate_offset]) {
+
+                    linear_extrude(PLATE_THICKNESS - 1.5)
+                        plateExtensionHoles(keys = keys);
+
+                    translate([0, 0, PLATE_THICKNESS - 1.5])
+                        linear_extrude(1.5)
+                            plateHoles(keys = keys);
+                }
+                
+                // above plate cutout
+                translate([0, 0, plate_offset + PLATE_THICKNESS])
+                    linear_extrude(top_case_height - plate_offset) 
+                        offset(delta = PLATE_BEZEL)
+                            polygon(plateOutline * UNIT);
+
+                difference() {
+
+                    // below plate cutout
+                    tiny = 0.005;
+                    translate([0, 0, -tiny])
+                        linear_extrude(plate_offset + tiny * 2)
+                            polygon(topCaseOutline * UNIT);
+                    
                     // PCB bolt supports
                     for (bolt = PCB_BOLTS) {
                         translate([
                                 bolt.x * UNIT,
                                 bolt.y * UNIT,
                                 plate_offset - pcb_support_height])
-                            linear_extrude(pcb_support_height) 
+                            linear_extrude(pcb_support_height)
                                 circle(d = PCB_BOLT_SUPPOT_DIAMETER);
                     }
 
                     // case bolt supports
                     for (bolt = CASE_BOLTS) {
                         translate([
-                            bolt[0].x * UNIT,
-                            bolt[0].y * UNIT,
+                                bolt[0].x * UNIT,
+                                bolt[0].y * UNIT,
                             BOTTOM_CASE_INTERLOCk]) {
                             rotate([0, 0, bolt[1]]) {
                                 linear_extrude(plate_offset - BOTTOM_CASE_INTERLOCk) {
@@ -172,9 +137,29 @@ module topCase(
                         }
                     }
                 }
-            }
-            
-            translate([TOP_CASE_BEZEL + PLATE_BEZEL, TOP_CASE_BEZEL + PLATE_BEZEL, 0]) {
+
+                if(hasTrackball) {
+                    translate([
+                            TRACKBALL_POSITION_U.x * UNIT,
+                            TRACKBALL_POSITION_U.y * UNIT,
+                        0]) {
+                        // TOOD: switch to pmw + offset
+                        translate([0, 0, PCB_HEIGHT + PCB_UNDERSIDE_CLEARANCE + TRACKBALL_DIAMETER * 0.5
+                            + TRACKBALL_CLEARANCE + 5])
+                            sphere(d = TRACKBALL_DIAMETER + TRACKBALL_CLEARANCE * 2);
+
+                        translate([0, 0, SENSOR_COVER_HIEGHT])
+                            // laser channel
+                            linear_extrude(top_case_height) {
+                                reduction = 4;
+                                squircle(
+                                size = SENSOR_LENS_SIZE - [reduction, reduction],
+                                radius = 5,
+                                center = true
+                                );
+                            }
+                    }
+                }
                 
                 // PCB bolt holes
                 for (bolt = PCB_BOLTS) {
